@@ -1,0 +1,377 @@
+[
+ {
+  "id": "dawn-wave",
+  "phase": "dawn",
+  "title": "The Great Wave, Sète",
+  "by": "Gustave Le Gray",
+  "year": "1857",
+  "source": "The Met, 261941",
+  "plate": 1,
+  "focus": [
+   49.3,
+   46.5
+  ],
+  "size": [
+   959,
+   779
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   881
+  ]
+ },
+ {
+  "id": "dawn-atkins",
+  "phase": "dawn",
+  "title": "Spiraea aruncus (Tyrol)",
+  "by": "Anna Atkins",
+  "year": "1851–54",
+  "source": "The Met, 285421",
+  "plate": 2,
+  "focus": [
+   51.1,
+   46.4
+  ],
+  "size": [
+   640,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   781,
+   1069
+  ]
+ },
+ {
+  "id": "dawn-cliff",
+  "phase": "dawn",
+  "title": "Cliff Walk at Pourville",
+  "by": "Claude Monet",
+  "year": "1882",
+  "source": "Art Institute of Chicago, 14620",
+  "plate": 3,
+  "focus": [
+   50.8,
+   46.1
+  ],
+  "size": [
+   960,
+   768
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   870
+  ]
+ },
+ {
+  "id": "dawn-algae",
+  "phase": "dawn",
+  "title": "Photographs of British Algae",
+  "by": "Anna Atkins",
+  "year": "1843–53",
+  "source": "The Met, 286896",
+  "plate": 4,
+  "focus": [
+   50.7,
+   45.7
+  ],
+  "size": [
+   704,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   852,
+   1070
+  ]
+ },
+ {
+  "id": "dawn-fern",
+  "phase": "dawn",
+  "title": "Fern study, Hatton album",
+  "by": "Unknown",
+  "year": "c. 1850",
+  "source": "Art Institute of Chicago, 125577",
+  "plate": 5,
+  "focus": [
+   50.9,
+   46.6
+  ],
+  "size": [
+   960,
+   547
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   640
+  ]
+ },
+ {
+  "id": "noon-lilies",
+  "phase": "noon",
+  "title": "Water Lilies",
+  "by": "Claude Monet",
+  "year": "1906",
+  "source": "Art Institute of Chicago, 16568",
+  "plate": 6,
+  "focus": [
+   49.2,
+   46.3
+  ],
+  "size": [
+   937,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   1030
+  ]
+ },
+ {
+  "id": "noon-pond",
+  "phase": "noon",
+  "title": "Water Lily Pond",
+  "by": "Claude Monet",
+  "year": "1900",
+  "source": "Art Institute of Chicago, 87088",
+  "plate": 7,
+  "focus": [
+   51.1,
+   45.1
+  ],
+  "size": [
+   960,
+   853
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   959
+  ]
+ },
+ {
+  "id": "noon-wheat",
+  "phase": "noon",
+  "title": "Stacks of Wheat (End of Summer)",
+  "by": "Claude Monet",
+  "year": "1890–91",
+  "source": "Art Institute of Chicago, 64818",
+  "plate": 8,
+  "focus": [
+   51.4,
+   45.5
+  ],
+  "size": [
+   960,
+   567
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   660
+  ]
+ },
+ {
+  "id": "noon-beach",
+  "phase": "noon",
+  "title": "On the Beach, Sunset",
+  "by": "Eugène Boudin",
+  "year": "1865",
+  "source": "The Met, 438551",
+  "plate": 9,
+  "focus": [
+   51.2,
+   46.1
+  ],
+  "size": [
+   959,
+   590
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   684
+  ]
+ },
+ {
+  "id": "dusk-wheat",
+  "phase": "dusk",
+  "title": "Stacks of Wheat (End of Day, Autumn)",
+  "by": "Claude Monet",
+  "year": "1890–91",
+  "source": "Art Institute of Chicago, 14624",
+  "plate": 10,
+  "focus": [
+   50.4,
+   46.7
+  ],
+  "size": [
+   960,
+   624
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   720
+  ]
+ },
+ {
+  "id": "dusk-moon",
+  "phase": "dusk",
+  "title": "Moonrise",
+  "by": "George Inness",
+  "year": "1891",
+  "source": "Art Institute of Chicago, 64754",
+  "plate": 11,
+  "focus": [
+   50.6,
+   45.5
+  ],
+  "size": [
+   750,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   904,
+   1070
+  ]
+ },
+ {
+  "id": "dusk-agde",
+  "phase": "dusk",
+  "title": "Mediterranean with Mount Agde",
+  "by": "Gustave Le Gray",
+  "year": "1857",
+  "source": "The Met, 267425",
+  "plate": 12,
+  "focus": [
+   49.9,
+   46.4
+  ],
+  "size": [
+   959,
+   735
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   836
+  ]
+ },
+ {
+  "id": "night-nocturne",
+  "phase": "night",
+  "title": "Nocturne: Blue and Gold, Southampton Water",
+  "by": "James McNeill Whistler",
+  "year": "1872",
+  "source": "Art Institute of Chicago, 56905",
+  "plate": 13,
+  "focus": [
+   51.0,
+   47.1
+  ],
+  "size": [
+   960,
+   634
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   730
+  ]
+ },
+ {
+  "id": "night-litho",
+  "phase": "night",
+  "title": "Nocturne",
+  "by": "James McNeill Whistler",
+  "year": "1878",
+  "source": "Art Institute of Chicago, 139288",
+  "plate": 14,
+  "focus": [
+   49.6,
+   46.5
+  ],
+  "size": [
+   960,
+   662
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1069,
+   760
+  ]
+ },
+ {
+  "id": "night-moon",
+  "phase": "night",
+  "title": "Full Moon, stereograph",
+  "by": "Lewis Morris Rutherfurd",
+  "year": "1871",
+  "source": "The Met, 813902",
+  "plate": 15,
+  "focus": [
+   50.7,
+   46.0
+  ],
+  "size": [
+   960,
+   476
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   566
+  ]
+ }
+]

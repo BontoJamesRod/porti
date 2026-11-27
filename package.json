@@ -1,0 +1,19 @@
+{
+  "name": "a-day-in-the-painting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Day in the Painting: a portfolio told as one day, in layered plates from an old picture book",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "plates": "python3 tools/rephoto.py",
+    "vendor": "mkdir -p vendor/fonts && cp node_modules/gsap/dist/{gsap,ScrollTrigger,SplitText}.min.js node_modules/lenis/dist/lenis.min.js node_modules/lenis/dist/lenis.css vendor/ && cp node_modules/@fontsource/newsreader/files/newsreader-latin-{400,500}-normal.woff2 node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2 vendor/fonts/"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.4"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0"
+  }
+}

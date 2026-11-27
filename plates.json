@@ -1,0 +1,211 @@
+{
+  "_readme": "Every image on the site. Add your own photos to /source, list them here, run `npm run plates`. crop = [left, top, right, bottom] as fractions of the source; 'auto' trims a plain mount. All archive images are public domain. cutouts: 'light' keeps the light shapes on a darker ground (cyanotypes), 'circle' cuts out the brightest disc.",
+  "plates": [
+    {
+      "id": "dawn-wave",
+      "phase": "dawn",
+      "file": "dawn-wave.jpg",
+      "title": "The Great Wave, Sète",
+      "by": "Gustave Le Gray",
+      "year": "1857",
+      "source": "The Met, 261941",
+      "crop": [
+        0.03,
+        0.03,
+        0.97,
+        0.97
+      ]
+    },
+    {
+      "id": "dawn-atkins",
+      "phase": "dawn",
+      "file": "dawn-atkins.jpg",
+      "title": "Spiraea aruncus (Tyrol)",
+      "by": "Anna Atkins",
+      "year": "1851–54",
+      "source": "The Met, 285421"
+    },
+    {
+      "id": "dawn-cliff",
+      "phase": "dawn",
+      "file": "dawn-cliff.jpg",
+      "title": "Cliff Walk at Pourville",
+      "by": "Claude Monet",
+      "year": "1882",
+      "source": "Art Institute of Chicago, 14620"
+    },
+    {
+      "id": "dawn-algae",
+      "phase": "dawn",
+      "file": "dawn-algae.jpg",
+      "title": "Photographs of British Algae",
+      "by": "Anna Atkins",
+      "year": "1843–53",
+      "source": "The Met, 286896",
+      "crop": [
+        0.02,
+        0.02,
+        0.94,
+        0.98
+      ]
+    },
+    {
+      "id": "dawn-fern",
+      "phase": "dawn",
+      "file": "dawn-fern.jpg",
+      "title": "Fern study, Hatton album",
+      "by": "Unknown",
+      "year": "c. 1850",
+      "source": "Art Institute of Chicago, 125577"
+    },
+    {
+      "id": "noon-lilies",
+      "phase": "noon",
+      "file": "noon-lilies.jpg",
+      "title": "Water Lilies",
+      "by": "Claude Monet",
+      "year": "1906",
+      "source": "Art Institute of Chicago, 16568"
+    },
+    {
+      "id": "noon-pond",
+      "phase": "noon",
+      "file": "noon-pond.jpg",
+      "title": "Water Lily Pond",
+      "by": "Claude Monet",
+      "year": "1900",
+      "source": "Art Institute of Chicago, 87088"
+    },
+    {
+      "id": "noon-wheat",
+      "phase": "noon",
+      "file": "noon-wheat.jpg",
+      "title": "Stacks of Wheat (End of Summer)",
+      "by": "Claude Monet",
+      "year": "1890–91",
+      "source": "Art Institute of Chicago, 64818"
+    },
+    {
+      "id": "noon-beach",
+      "phase": "noon",
+      "file": "dusk-boudin.jpg",
+      "title": "On the Beach, Sunset",
+      "by": "Eugène Boudin",
+      "year": "1865",
+      "source": "The Met, 438551",
+      "crop": [
+        0.015,
+        0.02,
+        0.985,
+        0.98
+      ]
+    },
+    {
+      "id": "dusk-wheat",
+      "phase": "dusk",
+      "file": "dusk-wheat.jpg",
+      "title": "Stacks of Wheat (End of Day, Autumn)",
+      "by": "Claude Monet",
+      "year": "1890–91",
+      "source": "Art Institute of Chicago, 14624"
+    },
+    {
+      "id": "dusk-moon",
+      "phase": "dusk",
+      "file": "dusk-moonrise.jpg",
+      "title": "Moonrise",
+      "by": "George Inness",
+      "year": "1891",
+      "source": "Art Institute of Chicago, 64754"
+    },
+    {
+      "id": "dusk-agde",
+      "phase": "dusk",
+      "file": "dusk-agde.jpg",
+      "title": "Mediterranean with Mount Agde",
+      "by": "Gustave Le Gray",
+      "year": "1857",
+      "source": "The Met, 267425",
+      "crop": [
+        0.03,
+        0.04,
+        0.97,
+        0.96
+      ]
+    },
+    {
+      "id": "night-nocturne",
+      "phase": "night",
+      "file": "night-nocturne.jpg",
+      "title": "Nocturne: Blue and Gold, Southampton Water",
+      "by": "James McNeill Whistler",
+      "year": "1872",
+      "source": "Art Institute of Chicago, 56905"
+    },
+    {
+      "id": "night-litho",
+      "phase": "night",
+      "file": "night-litho.jpg",
+      "title": "Nocturne",
+      "by": "James McNeill Whistler",
+      "year": "1878",
+      "source": "Art Institute of Chicago, 139288",
+      "crop": "auto"
+    },
+    {
+      "id": "night-moon",
+      "phase": "night",
+      "file": "night-moon.jpg",
+      "title": "Full Moon, stereograph",
+      "by": "Lewis Morris Rutherfurd",
+      "year": "1871",
+      "source": "The Met, 813902"
+    }
+  ],
+  "cutouts": [
+    {
+      "id": "cut-leaf",
+      "file": "dawn-atkins.jpg",
+      "crop": [
+        0.1,
+        0.06,
+        0.9,
+        0.86
+      ],
+      "mode": "light"
+    },
+    {
+      "id": "cut-algae",
+      "file": "dawn-algae.jpg",
+      "crop": [
+        0.06,
+        0.04,
+        0.9,
+        0.86
+      ],
+      "mode": "light"
+    },
+    {
+      "id": "cut-fern",
+      "file": "dawn-fern.jpg",
+      "crop": [
+        0.6,
+        0.04,
+        0.95,
+        0.86
+      ],
+      "mode": "light"
+    },
+    {
+      "id": "cut-moon",
+      "file": "night-moon.jpg",
+      "crop": [
+        0.08,
+        0.08,
+        0.48,
+        0.92
+      ],
+      "mode": "circle"
+    }
+  ]
+}

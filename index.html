@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your Name · A Day in the Painting</title>
+  <meta name="description" content="Portfolio of Your Name, designer and developer. One day, from first light to night, told in plates from an old picture book." />
+  <meta name="theme-color" content="#3f4852" />
+  <link rel="preload" href="vendor/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/plates/dawn-wave.webp" as="image" fetchpriority="high" />
+  <link rel="stylesheet" href="vendor/lenis.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" data-scroll-to>Your Name</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-scroll-to data-nav="about">About</a>
+      <a href="#work" data-scroll-to data-nav="work">Work</a>
+      <a href="#experience" data-scroll-to data-nav="experience">Experience</a>
+      <a href="#contact" data-scroll-to data-nav="contact">Contact</a>
+    </nav>
+    <p class="clock" aria-hidden="true">
+      <svg class="clock__dial" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" /><line class="clock__h" x1="10" y1="10" x2="10" y2="5" /><line class="clock__m" x1="10" y1="10" x2="10" y2="3" /></svg>
+      <span class="clock__time">05:40</span>
+    </p>
+  </header>
+
+  <main id="top">
+    <!-- Each reel is a stack of photographed plates. Scrolling cuts between them;
+         the words in the lower third stay put while the pictures change. -->
+
+    <section class="chapter" data-phase="dawn" aria-label="Introduction">
+      <div class="reel reel--hero" data-reel="hero">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <h1 class="reel__title" data-reveal>Your Name</h1>
+              <p class="reel__lede" data-reveal>Designer and developer. I make interfaces that feel like places you can stand in</p>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="chapter" data-phase="dawn" aria-labelledby="about-title">
+      <div class="reel" data-reel="about">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time">First light, 07:00</p>
+              <h2 id="about-title" class="reel__title" data-reveal>About</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body body--about">
+        <p class="lead" data-reveal>A short, warm introduction goes here. Who you are, what you make, and the kind of problem that gets you up before the light does.</p>
+        <p data-reveal>A second paragraph about how you work. Slow craft, quick iteration, a soft spot for type and for the way a page can feel like somewhere you have been.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>City, Country</dd></div>
+          <div><dt>Focus</dt><dd>Interaction and front end</dd></div>
+          <div><dt>Now</dt><dd>Open to new work</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="work" class="chapter" data-phase="noon" aria-labelledby="work-title">
+      <div class="reel" data-reel="work">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time">Afternoon, 15:30</p>
+              <h2 id="work-title" class="reel__title" data-reveal>Selected work</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <ol class="index" role="list">
+          <li class="index__row" data-preview="noon-lilies">
+            <a href="#" class="index__link">
+              <span class="index__no">01</span>
+              <span class="index__name">Project one</span>
+              <span class="index__what">Product design, front end</span>
+              <span class="index__year">2026</span>
+            </a>
+          </li>
+          <li class="index__row" data-preview="noon-pond">
+            <a href="#" class="index__link">
+              <span class="index__no">02</span>
+              <span class="index__name">Project two</span>
+              <span class="index__what">Brand, motion</span>
+              <span class="index__year">2025</span>
+            </a>
+          </li>
+          <li class="index__row" data-preview="noon-wheat">
+            <a href="#" class="index__link">
+              <span class="index__no">03</span>
+              <span class="index__name">Project three</span>
+              <span class="index__what">WebGL, creative coding</span>
+              <span class="index__year">2025</span>
+            </a>
+          </li>
+          <li class="index__row" data-preview="noon-beach">
+            <a href="#" class="index__link">
+              <span class="index__no">04</span>
+              <span class="index__name">Project four</span>
+              <span class="index__what">Design system</span>
+              <span class="index__year">2024</span>
+            </a>
+          </li>
+        </ol>
+        <figure class="peek" aria-hidden="true"><img alt="" /></figure>
+      </div>
+    </section>
+
+    <section id="experience" class="chapter" data-phase="dusk" aria-labelledby="experience-title">
+      <div class="reel" data-reel="experience">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time">Dusk, 19:20</p>
+              <h2 id="experience-title" class="reel__title" data-reveal>Experience</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <ol class="timeline" role="list">
+          <li><span class="timeline__when">2024 – now</span><div><h3>Role title, Company</h3><p>What you own, what you shipped, and what changed because of it</p></div></li>
+          <li><span class="timeline__when">2021 – 2024</span><div><h3>Role title, Company</h3><p>What you own, what you shipped, and what changed because of it</p></div></li>
+          <li><span class="timeline__when">2019 – 2021</span><div><h3>Role title, Company</h3><p>What you own, what you shipped, and what changed because of it</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="chapter" data-phase="night" aria-labelledby="contact-title">
+      <div class="reel" data-reel="contact">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time">Night, 23:00</p>
+              <h2 id="contact-title" class="reel__title" data-reveal>Say goodnight</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body body--contact">
+        <p class="lead" data-reveal>Have a project, a question, or a painting you love? Leave a note before the lights go out.</p>
+        <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+        <ul class="socials" role="list">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Read.cv</a></li>
+        </ul>
+        <footer class="footer">
+          <p>© <span data-year>2026</span> Your Name</p>
+          <p class="credits">Plates rephotographed from public-domain works at the Metropolitan Museum of Art and the Art Institute of Chicago. <span class="credits__list"></span></p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <canvas class="motes" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/plates.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
