@@ -26,6 +26,7 @@
      base:   the plate at the back, cut by scroll. page = whole open book, close = in on the plate
      prints: x, y = centre in % of the stage · w = width in vw · r = tilt · d = depth (higher = nearer, moves more)
      cuts:   paper cut-outs, same fields                                                       */
+  const IV_PORTFOLIO = 'assets/Intelligent_Vision_Event_Portfolio.pdf';
   const SCENES = {
     hero: {
       base: [['dawn-wave', 'page'], ['noon-lilies', 'close', [0.15, 0.2]], ['dusk-moon', 'close'], ['night-moon', 'close', [-0.2, 0]],
@@ -57,11 +58,12 @@
       cuts: [{ id: 'cut-fern', x: 4, y: 20, w: 14, r: 22, d: 1.5 }],
     },
     experience: {
-      base: [['dusk-wheat', 'page'], ['dusk-moon', 'close', [0.1, -0.15]], ['dusk-agde', 'close']],
+      // the Intelligent Vision prints link out to the event portfolio instead of opening into the scene
+      base: [['dusk-wheat', 'page'], ['dusk-iv-pubmat-am', 'close'], ['dusk-iv-session1', 'close'], ['dusk-iv-session2', 'close'], ['dusk-iv-turnout', 'close']],
       prints: [
-        { id: 'dusk-agde', x: 70, y: 24, w: 19, r: 3, d: 1.0 },
-        { id: 'dusk-moon', x: 86, y: 52, w: 12, r: -5, d: 1.3 },
-        { id: 'noon-wheat', x: 58, y: 52, w: 14, r: -2, d: 0.7 },
+        { id: 'dusk-iv-ortiz', x: 70, y: 24, w: 19, r: 3, d: 1.0, href: IV_PORTFOLIO },
+        { id: 'dusk-iv-rodriguez', x: 86, y: 52, w: 15, r: -5, d: 1.3, href: IV_PORTFOLIO },
+        { id: 'dusk-iv-pubmat-pm', x: 58, y: 54, w: 15, r: -2, d: 0.7, href: IV_PORTFOLIO },
       ],
       cuts: [{ id: 'cut-moon', x: 22, y: 20, w: 7, r: 0, d: 0.5, rise: true }],
     },
@@ -198,7 +200,7 @@
         img.alt = '';
         img.width = p.print[0]; img.height = p.print[1];
         node.type = 'button';
-        node.setAttribute('aria-label', `Open ${p.title}, ${p.by}, ${p.year}`);
+        node.setAttribute('aria-label', spec.href ? `${p.title.replace(/\.$/, '')}. Open the Intelligent Vision event portfolio in a new tab` : `Open ${p.title}, ${p.by}, ${p.year}`);
       } else {
         const c = CUTOUTS[spec.id];
         img.src = `assets/plates/${spec.id}.webp`;
@@ -371,6 +373,7 @@
     n.addEventListener('pointercancel', end);
     n.addEventListener('click', (e) => {
       if (n.dataset.dragged) { delete n.dataset.dragged; e.preventDefault(); return; }
+      if (L.spec.href && L.id === L.spec.id) { window.open(L.spec.href, '_blank', 'noopener'); return; }
       openMemory(L);
     });
   }

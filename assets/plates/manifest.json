@@ -373,5 +373,180 @@
    1070,
    566
   ]
+ },
+ {
+  "id": "dusk-iv-ortiz",
+  "phase": "dusk",
+  "title": "Commendation for Engr. Mary Joy Mandane-Ortiz",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 16,
+  "focus": [
+   50.6,
+   45.6
+  ],
+  "size": [
+   960,
+   718
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   818
+  ]
+ },
+ {
+  "id": "dusk-iv-rodriguez",
+  "phase": "dusk",
+  "title": "Commendation for Ryan A. Rodriguez, MIT, M.Sc.",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 17,
+  "focus": [
+   51.5,
+   45.3
+  ],
+  "size": [
+   960,
+   698
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   797
+  ]
+ },
+ {
+  "id": "dusk-iv-session1",
+  "phase": "dusk",
+  "title": "Session 1, Fundamentals of Machine Learning",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 18,
+  "focus": [
+   51.0,
+   46.1
+  ],
+  "size": [
+   960,
+   482
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1069,
+   572
+  ]
+ },
+ {
+  "id": "dusk-iv-session2",
+  "phase": "dusk",
+  "title": "Session 2, Image Processing",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 19,
+  "focus": [
+   51.2,
+   46.1
+  ],
+  "size": [
+   959,
+   401
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   488
+  ]
+ },
+ {
+  "id": "dusk-iv-pubmat-am",
+  "phase": "dusk",
+  "title": "Pubmat, morning session",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 20,
+  "focus": [
+   51.0,
+   47.0
+  ],
+  "size": [
+   960,
+   504
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   595
+  ]
+ },
+ {
+  "id": "dusk-iv-pubmat-pm",
+  "phase": "dusk",
+  "title": "Pubmat, afternoon session",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 21,
+  "focus": [
+   50.9,
+   46.7
+  ],
+  "size": [
+   960,
+   504
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   595
+  ]
+ },
+ {
+  "id": "dusk-iv-turnout",
+  "phase": "dusk",
+  "title": "Afternoon turnout, 72 in the call",
+  "by": "Intelligent Vision Webinar",
+  "year": "Nov 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 22,
+  "focus": [
+   50.2,
+   46.7
+  ],
+  "size": [
+   960,
+   382
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   468
+  ]
  }
 ]

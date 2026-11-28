@@ -160,6 +160,69 @@
       "by": "Lewis Morris Rutherfurd",
       "year": "1871",
       "source": "The Met, 813902"
+    },
+    {
+      "id": "dusk-iv-ortiz",
+      "phase": "dusk",
+      "file": "dusk-iv-ortiz.jpg",
+      "title": "Commendation for Engr. Mary Joy Mandane-Ortiz",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-iv-rodriguez",
+      "phase": "dusk",
+      "file": "dusk-iv-rodriguez.jpg",
+      "title": "Commendation for Ryan A. Rodriguez, MIT, M.Sc.",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-iv-session1",
+      "phase": "dusk",
+      "file": "dusk-iv-session1.jpg",
+      "title": "Session 1, Fundamentals of Machine Learning",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-iv-session2",
+      "phase": "dusk",
+      "file": "dusk-iv-session2.jpg",
+      "title": "Session 2, Image Processing",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-iv-pubmat-am",
+      "phase": "dusk",
+      "file": "dusk-iv-pubmat-am.jpg",
+      "title": "Pubmat, morning session",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-iv-pubmat-pm",
+      "phase": "dusk",
+      "file": "dusk-iv-pubmat-pm.jpg",
+      "title": "Pubmat, afternoon session",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-iv-turnout",
+      "phase": "dusk",
+      "file": "dusk-iv-turnout.jpg",
+      "title": "Afternoon turnout, 72 in the call",
+      "by": "Intelligent Vision Webinar",
+      "year": "Nov 2026",
+      "source": "ICpEP.se – Bicol University"
     }
   ],
   "cutouts": [

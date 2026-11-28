@@ -212,6 +212,8 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 .timeline__when { font: 400 13px/28px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .timeline h3 { font-size: 24px; line-height: 32px; }
 .timeline p { margin-top: 4px; color: var(--ink-2); }
+.timeline__link { display: inline-block; margin-top: 6px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .16s var(--ease); }
+.timeline__link:hover { text-decoration-color: currentColor; }
 @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* contact */
