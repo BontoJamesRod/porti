@@ -548,5 +548,130 @@
    1070,
    468
   ]
+ },
+ {
+  "id": "noon-mayon",
+  "phase": "noon",
+  "title": "Mayon Radar Watch, launch poster",
+  "by": "Mayon Radar Watch",
+  "year": "2026",
+  "source": "NASA–ISRO NISAR; imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0)",
+  "plate": 23,
+  "focus": [
+   51.1,
+   47.1
+  ],
+  "size": [
+   720,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   870,
+   1070
+  ]
+ },
+ {
+  "id": "noon-accelerate",
+  "phase": "noon",
+  "title": "Accelerate CPD logo",
+  "by": "Accelerate CPD",
+  "year": "2026",
+  "source": "client logo, used to mark work built for them",
+  "plate": 24,
+  "focus": [
+   50.6,
+   45.9
+  ],
+  "size": [
+   900,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   1070
+  ]
+ },
+ {
+  "id": "noon-firstpr",
+  "phase": "noon",
+  "title": "FirstPR, the web app",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "screenshot of my own project",
+  "plate": 25,
+  "focus": [
+   49.8,
+   45.5
+  ],
+  "size": [
+   960,
+   488
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   579
+  ]
+ },
+ {
+  "id": "noon-mayon-pdf",
+  "phase": "noon",
+  "title": "Mayon Radar Watch, project portfolio",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "my own project portfolio PDF",
+  "plate": 26,
+  "focus": [
+   50.5,
+   46.0
+  ],
+  "size": [
+   695,
+   899
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   842,
+   1070
+  ]
+ },
+ {
+  "id": "noon-firstpr-pdf",
+  "phase": "noon",
+  "title": "FirstPR, project portfolio",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "my own project portfolio PDF",
+  "plate": 27,
+  "focus": [
+   50.4,
+   46.6
+  ],
+  "size": [
+   695,
+   899
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   842,
+   1070
+  ]
  }
 ]

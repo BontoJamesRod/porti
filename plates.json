@@ -223,6 +223,51 @@
       "by": "Intelligent Vision Webinar",
       "year": "Nov 2026",
       "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "noon-mayon",
+      "phase": "noon",
+      "file": "noon-mayon.jpg",
+      "title": "Mayon Radar Watch, launch poster",
+      "by": "Mayon Radar Watch",
+      "year": "2026",
+      "source": "NASA–ISRO NISAR; imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "noon-accelerate",
+      "phase": "noon",
+      "file": "noon-accelerate.jpg",
+      "title": "Accelerate CPD logo",
+      "by": "Accelerate CPD",
+      "year": "2026",
+      "source": "client logo, used to mark work built for them"
+    },
+    {
+      "id": "noon-firstpr",
+      "phase": "noon",
+      "file": "noon-firstpr.jpg",
+      "title": "FirstPR, the web app",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "screenshot of my own project"
+    },
+    {
+      "id": "noon-mayon-pdf",
+      "phase": "noon",
+      "file": "noon-mayon-pdf.jpg",
+      "title": "Mayon Radar Watch, project portfolio",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "my own project portfolio PDF"
+    },
+    {
+      "id": "noon-firstpr-pdf",
+      "phase": "noon",
+      "file": "noon-firstpr-pdf.jpg",
+      "title": "FirstPR, project portfolio",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "my own project portfolio PDF"
     }
   ],
   "cutouts": [

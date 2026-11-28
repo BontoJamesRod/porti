@@ -609,9 +609,17 @@
     const qy = gsap.quickTo(peek, 'y', { duration: 0.5, ease: EASE });
     const list = document.querySelector('.index');
     list.addEventListener('pointermove', (e) => { qx(e.clientX + 24); qy(e.clientY); });
+    // the nearest data-preview wins, so a row's description can show its own plate (the PDF)
+    const plateSrc = (id) => `assets/plates/${id}-print.webp`;
+    list.addEventListener('pointerover', (e) => {
+      const el = e.target.closest('[data-preview]');
+      if (el && pimg.getAttribute('src') !== plateSrc(el.dataset.preview)) pimg.src = plateSrc(el.dataset.preview);
+    });
+    list.addEventListener('pointerenter', () => {
+      list.querySelectorAll('[data-preview]').forEach((el) => { new Image().src = plateSrc(el.dataset.preview); });
+    }, { once: true });
     document.querySelectorAll('.index__row').forEach((row) => {
       row.addEventListener('pointerenter', (e) => {
-        pimg.src = `assets/plates/${row.dataset.preview}-print.webp`;
         gsap.set(peek, { x: e.clientX + 24, y: e.clientY });
         gsap.to(peek, { opacity: 1, scale: 1, rotate: -3, duration: 0.3, ease: EASE, overwrite: 'auto' });
       });

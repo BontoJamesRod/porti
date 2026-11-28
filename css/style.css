@@ -189,6 +189,11 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 .index__what { color: var(--ink-2); font-size: 16px; }
 .index:hover .index__link { color: var(--ink-3); }
 .index:hover .index__link:hover { color: var(--ink); }
+/* rows with two links: the title opens the case study, the description opens the PDF */
+.index__link--split a { display: block; transition: color .16s var(--ease); }
+.index__link--split:hover a:not(:hover) { color: var(--ink-3); }
+.index__link--split a:hover { color: var(--ink); }
+.index__pdf { margin-left: 8px; font: 400 11px/1 var(--mono); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
 @media (max-width: 720px) {
   .index__link { grid-template-columns: 32px 1fr auto; row-gap: 4px; }
   .index__what { grid-column: 2 / 3; grid-row: 2; }

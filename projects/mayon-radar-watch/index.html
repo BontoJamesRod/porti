@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mayon Radar Watch · Case study · James Rod Bonto</title>
+<meta name="description" content="How I led a four-person team to build Mayon Radar Watch, a NISAR radar map of Mayon Volcano's river channels. Challenge winner, 2nd Runner Up, Best Local Disaster Insight and Global Nominee at NASA Space Apps 2026, Legazpi City." />
+<meta property="og:title" content="Mayon Radar Watch · Case study" />
+<meta property="og:description" content="Satellite radar that sees through the ash. NASA Space Apps 2026 Global Nominee." />
+<meta property="og:image" content="img/hero-wide.webp" />
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="img/hero-wide.webp" as="image" fetchpriority="high" />
+<style>
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --bg:#2e343c; --bg-2:#363d46; --ink:#eef0f2; --ink-2:#b8c0c8; --ink-3:#8e98a3;
+  --line:rgb(238 240 242 / .12); --accent:#f0a27a;
+  --serif:'Newsreader','Iowan Old Style',Georgia,serif;
+  --mono:'Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --gutter:clamp(16px,4vw,48px); --measure:66ch;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+h1,h2,h3,p,figure,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;padding:8px 16px;border-radius:8px;background:var(--ink);color:var(--bg)}
+.skip:focus{top:16px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;line-height:1.5}
+.meta{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--gutter);
+  background:linear-gradient(rgb(20 24 30 / .72),rgb(20 24 30 / 0));font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.top a{text-decoration:none;color:#f4efe6}
+.top nav{display:flex;gap:22px}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;padding:120px var(--gutter) 56px;overflow:hidden}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(20 24 30 / .82) 0%,rgb(20 24 30 / .45) 42%,rgb(20 24 30 / 0) 70%),linear-gradient(180deg,rgb(20 24 30 / .5) 0%,rgb(20 24 30 / 0) 22%,rgb(46 52 60 / 0) 70%,rgb(46 52 60 / .95) 100%)}
+.hero__inner{position:relative;z-index:1;max-width:1100px;width:100%;margin:0 auto}
+.hero h1{font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.02em;margin:14px 0 18px}
+.hero .lede{font-size:clamp(20px,2.2vw,25px);line-height:1.45;max-width:36ch;color:#e9ecef}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid rgb(255 255 255 / .28);border-radius:999px;background:rgb(20 24 30 / .45);backdrop-filter:blur(6px)}
+.chip--hot{border-color:var(--accent);color:#ffd9c4}
+
+/* layout */
+main{display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--gutter)}
+.section{padding:88px 0 24px;border-top:1px solid var(--line)}
+.section:first-of-type{border-top:0}
+.head{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;margin-bottom:28px}
+.head .no{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.head h2{font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.01em}
+.body{margin-left:174px;max-width:var(--measure)}
+.body p{margin-bottom:1em;color:var(--ink)}
+.body p.soft{color:var(--ink-2)}
+@media (max-width:760px){.head{grid-template-columns:1fr;gap:6px}.body,.learn,.links{margin-left:0!important}}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0 28px}
+.awards li{background:var(--bg);padding:22px 20px}
+.awards b{display:block;font-weight:500;font-size:21px;line-height:1.25;margin:8px 0 6px}
+.awards span{color:var(--ink-2);font-size:16px;line-height:1.45}
+@media (max-width:860px){.awards{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.awards{grid-template-columns:1fr}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin:8px 0 8px}
+.facts dt{margin-bottom:6px}
+.facts dd{font-size:17px;line-height:1.5;color:var(--ink)}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:36px 0 8px}
+.nums div{padding:22px 0}
+.nums b{display:block;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;margin-bottom:8px;font-variant-numeric:lining-nums}
+.nums span{color:var(--ink-2);font-size:15px;line-height:1.4;display:block;padding-right:14px}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}}
+
+/* figures */
+figure{margin:28px 0 36px}
+figure img,figure video{width:100%;border-radius:10px;background:#20252c;cursor:zoom-in}
+figure video{cursor:auto}
+figcaption{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;line-height:1.6;color:var(--ink-3);margin-top:10px;max-width:80ch}
+figcaption b{color:var(--ink-2);font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid2 figure,.grid3 figure,.grid4 figure{margin:0}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:min(560px,82vw);gap:16px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.reel figure{margin:0;scroll-snap-align:start}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:0;margin:8px 0 8px}
+.steps li{display:grid;grid-template-columns:44px 170px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:4px}
+.steps h3{font-weight:500;font-size:19px}
+.steps p{color:var(--ink-2);font-size:17px}
+@media (max-width:760px){.steps li{grid-template-columns:36px 1fr}.steps li p{grid-column:2}}
+
+/* behind the scenes */
+.bts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0}
+.bts li{background:var(--bg-2);border-radius:12px;padding:22px 22px 20px}
+.bts h3{font-weight:500;font-size:20px;line-height:1.3;margin:8px 0 8px}
+.bts p{color:var(--ink-2);font-size:16.5px;line-height:1.55}
+@media (max-width:760px){.bts{grid-template-columns:1fr}}
+
+/* timeline */
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .when{font-family:var(--mono);font-size:13px;color:var(--ink-3);padding-top:4px}
+.tl p{font-size:17px;color:var(--ink)}
+.tl li.big p{color:#ffd9c4}
+@media (max-width:760px){.tl li{grid-template-columns:1fr;gap:2px}}
+
+.learn li{padding:14px 0;border-top:1px solid var(--line)}
+.learn b{font-weight:500}
+.learn p{color:var(--ink-2);font-size:17px;margin-top:4px}
+
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2)}
+.btn--main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--main:hover{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+
+footer{margin-top:72px;padding:40px var(--gutter) 56px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:14px}
+footer p{color:var(--ink-3);font-size:15px;line-height:1.55;max-width:90ch}
+
+/* lightbox */
+dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgb(10 12 16 / .9)}
+dialog img{max-width:96vw;max-height:88vh;border-radius:8px;margin:auto}
+dialog p{font-family:var(--mono);font-size:12.5px;color:#c9d0d6;margin-top:10px;text-align:center}
+dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#fff;background:rgb(255 255 255 / .12);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a href="../../index.html#work">← James Rod Bonto</a>
+  <nav aria-label="Project links">
+    <a href="https://bontojamesrod.github.io/Mayon-Radar-Watch/" target="_blank" rel="noopener">Live app ↗</a>
+    <a href="https://github.com/BontoJamesRod/Mayon-Radar-Watch" target="_blank" rel="noopener">Code ↗</a>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="title">
+  <img class="hero__img" src="img/hero-wide.webp" alt="3D satellite view of Mayon Volcano with orange flagged change near the crater and the blue Mi-isi channel running down the slope." />
+  <div class="hero__inner">
+    <p class="meta" style="color:#d9dee3">Case study · NASA Space Apps Challenge 2026 · Legazpi City</p>
+    <h1 id="title">Mayon Radar Watch</h1>
+    <p class="lede">Satellite radar that sees through the ash. A free map of where new volcanic material landed in Mayon’s river channels after the 30 October 2026 eruption.</p>
+    <div class="status" role="list" aria-label="Status">
+      <span class="chip chip--hot" role="listitem">Global Nominee · Bicol Region</span>
+      <span class="chip" role="listitem">Challenge winner · Dancing with the SARs</span>
+      <span class="chip" role="listitem">2nd Runner Up of 46 teams</span>
+      <span class="chip" role="listitem">Best Local Disaster Insight</span>
+      <span class="chip" role="listitem">Live</span>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<!-- ===== Overview ===== -->
+<section class="section" aria-labelledby="s0">
+  <div class="wrap">
+    <div class="head"><span class="no">Overview</span><h2 id="s0">I led a team of four from a fresh eruption to a global nomination in about two weeks.</h2></div>
+    <div class="body">
+      <p>Mayon erupted on 30 October 2026, the same week NASA Space Apps opened. Clouds and ash hid the slopes from ordinary satellite photos, but the danger was already moving into the river channels, where heavy rain can turn fresh ash and rock into lahars. I picked the <em>Dancing with the SARs</em> challenge and scoped it to one local question: <em>where did the new material land, and what does that mean for each town?</em></p>
+      <p class="soft">As project lead, Web GIS developer and data scientist, I owned the scope, the radar pipeline, the detection rule, the map and the pitch. I directed Claude Code to write most of the code from my plans and reviewed every result.</p>
+    </div>
+
+    <div class="nums" role="list">
+      <div role="listitem"><b>13</b><span>NISAR radar pass pairs processed, June to November</span></div>
+      <div role="listitem"><b>4</b><span>river channels confirmed by hand and tracked</span></div>
+      <div role="listitem"><b>12</b><span>town reports, each reviewed before publishing</span></div>
+      <div role="listitem"><b>1,021</b><span>automated tests, including accessibility</span></div>
+      <div role="listitem"><b>46</b><span>teams at the Legazpi event</span></div>
+    </div>
+
+    <dl class="facts">
+      <div><dt class="meta">My role</dt><dd>Project lead, Web GIS developer and data scientist</dd></div>
+      <div><dt class="meta">Team</dt><dd>Angkol Claude, 4 people</dd></div>
+      <div><dt class="meta">When</dt><dd>30 Oct – 17 Nov 2026; judged 14–15 Nov</dd></div>
+      <div><dt class="meta">Data</dt><dd>NASA–ISRO NISAR L2 GCOV and GUNW via ASF DAAC</dd></div>
+      <div><dt class="meta">Stack</dt><dd>Python, Leaflet, MapLibre GL JS, GitHub Pages and Actions</dd></div>
+      <div><dt class="meta">Quality</dt><dd>pytest, Playwright, axe-core, Gitleaks</dd></div>
+    </dl>
+    <div class="links">
+      <a class="btn btn--main" href="https://bontojamesrod.github.io/Mayon-Radar-Watch/" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="btn" href="https://github.com/BontoJamesRod/Mayon-Radar-Watch" target="_blank" rel="noopener">Source code ↗</a>
+      <a class="btn" href="https://www.spaceappschallenge.org/2026/find-a-team/angkol-claude/?tab=project" target="_blank" rel="noopener">NASA submission ↗</a>
+      <a class="btn" href="#demo">Watch the demo ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section class="section" aria-labelledby="s1">
+  <div class="wrap">
+    <div class="head"><span class="no">01 · Result</span><h2 id="s1">Four recognitions, and a ticket to global judging</h2></div>
+    <ul class="awards">
+      <li><span class="meta">Challenge</span><b>Winner, Dancing with the SARs</b><span>Best project for the NISAR radar challenge in Legazpi.</span></li>
+      <li><span class="meta">Overall</span><b>2nd Runner Up</b><span>Third place overall among 46 teams.</span></li>
+      <li><span class="meta">Special award</span><b>Best Local Disaster Insight</b><span>For turning radar into something towns near Mayon can act on.</span></li>
+      <li><span class="meta">Next</span><b>Global Nominee</b><span>Representing Legazpi City and the Bicol Region at NASA Space Apps Global Judging 2026.</span></li>
+    </ul>
+    <div class="grid4">
+      <figure><img loading="lazy" src="img/award-2nd-runner-up.webp" alt="Award card: 2nd Runner Up, Angkol Claude, Mayon Radar Watch." /></figure>
+      <figure><img loading="lazy" src="img/award-best-local-disaster-insight.webp" alt="Award card: Best Local Disaster Insight, Angkol Claude." /></figure>
+      <figure><img loading="lazy" src="img/award-challenge-winners.webp" alt="List of challenge winners, with Angkol Claude for Dancing with the SARs." /></figure>
+      <figure><img loading="lazy" src="img/award-global-nominee.webp" alt="Award card: Global Nominee, Angkol Claude." /></figure>
+    </div>
+    <p class="mono" style="color:var(--ink-3);margin-top:10px">Award graphics by NASA Space Apps – Legazpi City.</p>
+  </div>
+</section>
+
+<!-- ===== How it works ===== -->
+<section class="section" aria-labelledby="s2">
+  <div class="wrap">
+    <div class="head"><span class="no">02 · How it works</span><h2 id="s2">Two radar passes, twelve days apart</h2></div>
+    <div class="body"><p>NISAR sends its own microwave signal, so it sees the ground through cloud, ash and darkness. Mayon Radar Watch compares two passes on the same orbit and marks where the ground changed.</p></div>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Python finds two NISAR passes on the same track at NASA’s Alaska Satellite Facility and fetches the GCOV (brightness) and GUNW (coherence) products.</p></li>
+      <li><h3>Compare</h3><p>Every 20 m cell within 10 km of the summit is checked. A brightness change above 3 dB flags it as <em>possible</em> new material; coherence loss above 0.3 raises it to <em>likely</em> but never adds area.</p></li>
+      <li><h3>Count</h3><p>Flagged area is summed inside a 400 m strip along each confirmed channel and inside each town, in km² and in basketball courts, which people can picture.</p></li>
+      <li><h3>Check</h3><p>Automatic checks catch stripes, gaps and change spread evenly everywhere. A named person approves each pass before town figures appear.</p></li>
+      <li><h3>Publish</h3><p>Small GeoJSON, PNG and JSON files go to a static site on GitHub Pages. No server, no sign-in, no personal data, and fast on a phone.</p></li>
+    </ol>
+    <figure id="demo">
+      <video controls preload="none" poster="video/demo-poster.webp" playsinline>
+        <source src="video/demo-720p.mp4" type="video/mp4" />
+      </video>
+      <figcaption><b>Demo, 1:29.</b> Timeline, Mi-isi channel, before/after slider, town search, 3D orbit and zoom to the flagged summit, a town report, and the Panama test site.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Science ===== -->
+<section class="section" aria-labelledby="s3">
+  <div class="wrap">
+    <div class="head"><span class="no">03 · Keeping it honest</span><h2 id="s3">A change map is easy to make and easy to over-trust</h2></div>
+    <div class="body">
+      <p><b>I locked the rule before seeing the answer.</b> I chose the thresholds by comparing quiet pairs with pairs spanning Mayon’s 14 July pyroclastic flow, then fixed them on 1 November. The pipeline refused anything acquired after a blind cutoff, so the eruption data could not bend the rule.</p>
+    </div>
+    <div class="grid2">
+      <figure><img loading="lazy" src="img/chart-threshold.webp" alt="Line chart of flagged land against brightness threshold; July flow pairs stay above quiet pairs." /><figcaption><b>Choosing 3 dB.</b> Pairs spanning the July flow (orange) stay above quiet pairs (grey).</figcaption></figure>
+      <figure><img loading="lazy" src="img/chart-false-alarms.webp" alt="Bar chart of where early detections fell, mostly cropland." /><figcaption><b>Where false alarms come from.</b> Under early thresholds most detections fell on cropland, so checks were limited to 10 km of the summit and confirmed channels.</figcaption></figure>
+    </div>
+    <div class="body">
+      <p><b>Wet ground isn’t new material.</b> The 8–20 October pair flagged 4.07 km² under the early rule, almost all from coherence loss alone after rain. Making brightness lead dropped it to 0.75 km².</p>
+      <p><b>I tested it on another continent.</b> The same rule, untouched, ran on Panama’s Azuero Peninsula after a magnitude 7.5 earthquake. Flags tracked the University of Panama landslide map (rank correlation 0.66) and not a quiet pair (−0.23).</p>
+      <p><b>I said the limits out loud.</b> The first eruption pairs flag 0.79 and 0.88 km² from brightness alone, not yet clearly above quiet passes (0.75–1.65 km²). The site says so, and every screen reads “Not an official warning · Follow PHIVOLCS”.</p>
+    </div>
+    <div class="grid2">
+      <figure><img loading="lazy" src="img/chart-wet-ground.webp" alt="Scatter map of which signal flagged each cell in October, mostly coherence-only." /><figcaption><b>8–20 October, by signal.</b> Blue is coherence-only, the wet-ground pattern.</figcaption></figure>
+      <figure><img loading="lazy" src="img/panama-map.webp" alt="Live map of the Panama test site with flagged landslide area near Mariato." /><figcaption><b>Panama test site.</b> Same rule, no tuning, flags the landslide area near Mariato.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Product ===== -->
+<section class="section" aria-labelledby="s4">
+  <div class="wrap">
+    <div class="head"><span class="no">04 · The product</span><h2 id="s4">A map, a 3D view and a report for every town</h2></div>
+    <figure><img loading="lazy" src="img/map-satellite.webp" alt="The 2D map in satellite mode with the channel timeline panel." /><figcaption><b>The 2D map.</b> Step through every pass since June; orange marks flagged change, blue lines are the four confirmed channels, the ring is the 6 km Permanent Danger Zone.</figcaption></figure>
+    <div class="grid2">
+      <figure><img loading="lazy" src="img/channel-timeline.webp" alt="Channel timeline listing change per channel." /><figcaption><b>Channel timeline.</b> Change per channel, in km² and basketball courts.</figcaption></figure>
+      <figure><img loading="lazy" src="img/before-after.webp" alt="Before and after radar slider." /><figcaption><b>Before/after slider.</b> Swipe between the two radar images.</figcaption></figure>
+    </div>
+    <div class="grid2">
+      <figure><img loading="lazy" src="img/3d-zoom-summit.webp" alt="3D close-up of flagged spots near the crater." /><figcaption><b>3D, summit.</b> Flagged change near the crater on Copernicus terrain.</figcaption></figure>
+      <figure><img loading="lazy" src="img/3d-zoom-misi-relief.webp" alt="3D relief close-up along the Mi-isi gully." /><figcaption><b>3D, Mi-isi gully.</b> Relief mode, following the channel down toward Daraga.</figcaption></figure>
+    </div>
+    <figure><img loading="lazy" src="img/phones.webp" alt="Five phones showing the map, channel view, 3D view, a town report and Panama." /><figcaption><b>On a phone.</b> Built mobile-first; no app to install.</figcaption></figure>
+    <div class="body"><p><b>Town reports.</b> For disaster offices and researchers I designed a formal A4 report for each of 12 cities and municipalities near Mayon: abstract, method, findings and references, with GeoJSON and CSV downloads for GIS. They are written by code from fixed templates, not by AI, so the same data always gives the same words.</p></div>
+    <figure><img loading="lazy" src="img/town-reports.webp" alt="Collage of printed town report pages." /><figcaption><b>Town reports.</b> Black and white, printable, one per town. <a href="files/town-report-daraga-sample.pdf">Sample PDF (Daraga)</a>.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== Shipping ===== -->
+<section class="section" aria-labelledby="s5">
+  <div class="wrap">
+    <div class="head"><span class="no">05 · Shipping it</span><h2 id="s5">From a repository to a stage, a deck and a feed</h2></div>
+    <div class="body">
+      <p>I studied the rubric (impact, creativity, validity, relevance, presentation, 20% each) and wrote the NASA project page around it, filled in the local form and prepped answers for judges. Then came a seven-slide pitch deck, the demo video and the public launch.</p>
+    </div>
+    <div class="reel" aria-label="Pitch deck slides" tabindex="0">
+      <figure><img loading="lazy" src="img/deck-1.webp" alt="Pitch deck slide 1, title." /><figcaption>Slide 1 · Title</figcaption></figure>
+      <figure><img loading="lazy" src="img/deck-2.webp" alt="Pitch deck slide 2." /><figcaption>Slide 2 · The problem</figcaption></figure>
+      <figure><img loading="lazy" src="img/deck-3.webp" alt="Pitch deck slide 3." /><figcaption>Slide 3 · Our solution</figcaption></figure>
+      <figure><img loading="lazy" src="img/deck-4.webp" alt="Pitch deck slide 4." /><figcaption>Slide 4 · How it works</figcaption></figure>
+      <figure><img loading="lazy" src="img/deck-5.webp" alt="Pitch deck slide 5." /><figcaption>Slide 5 · Data we used</figcaption></figure>
+      <figure><img loading="lazy" src="img/deck-6.webp" alt="Pitch deck slide 6, validation." /><figcaption>Slide 6 · Validation</figcaption></figure>
+      <figure><img loading="lazy" src="img/deck-7.webp" alt="Pitch deck slide 7." /><figcaption>Slide 7 · Impact and next steps</figcaption></figure>
+    </div>
+    <p class="mono" style="color:var(--ink-3);margin:-4px 0 20px">Scroll sideways for all seven slides.</p>
+    <div class="grid3">
+      <figure><img loading="lazy" src="img/launch-poster.webp" alt="Launch poster: Mayon Radar Watch over a 3D render of the summit." /><figcaption><b>Launch poster.</b> 4:5, from a clean 3D render.</figcaption></figure>
+      <figure><img loading="lazy" src="img/phone-hero.webp" alt="Phone mockup showing the satellite map." /><figcaption><b>Phone mockup.</b> Thin bezel, after six rounds of feedback.</figcaption></figure>
+      <figure><img loading="lazy" src="img/facebook-launch.webp" alt="Screenshot of the Facebook launch post." /><figcaption><b>The launch post.</b> “Groudon used Eruption! It’s super effective!”</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Behind the scenes ===== -->
+<section class="section" aria-labelledby="s6">
+  <div class="wrap">
+    <div class="head"><span class="no">06 · Behind the scenes</span><h2 id="s6">The parts that didn’t make the slides</h2></div>
+    <ul class="bts">
+      <li><span class="meta">Naming</span><h3>It started as “Groudon’s Land in Albay”</h3><p>The first repository was named after the Pokémon of the land, the one that knows Eruption. The joke survived all the way to the launch caption.</p></li>
+      <li><span class="meta">Discipline</span><h3>Rules locked on a holiday</h3><p>The thresholds were frozen on 1 November, during Undas, before a single post-eruption image was opened. The code itself refused data after the cutoff.</p></li>
+      <li><span class="meta">Ground truth</span><h3>Ten channel names, four survivors</h3><p>OpenStreetMap was missing most channel names, so I checked every candidate line by hand in Google Earth Pro. Only Basud, Lidong, Mi-isi and Padang passed, so only they appear.</p></li>
+      <li><span class="meta">Workaround</span><h3>243 tiles, smuggled in as one file</h3><p>The build sandbox couldn’t reach the satellite imagery server, so the tiles for the satellite screenshots were fetched through a browser and carried in as a single JSON file.</p></li>
+      <li><span class="meta">Video</span><h3>2,663 frames, one at a time</h3><p>Live screen recording dropped frames, so I froze the page’s clock and captured each frame only after the map finished drawing. The result plays at a steady 30 fps.</p></li>
+      <li><span class="meta">Design</span><h3>Six rounds on a phone frame</h3><p>No side buttons, thinner bezels, no clock or battery icons, the Dynamic Island moved to the right spot. A “realistic” iPhone version was rejected for looking ridiculous.</p></li>
+      <li><span class="meta">Team</span><h3>From six to four</h3><p>The team shrank before submission, so roles were redrawn: architecture, documentation and scrum, design and user testing, and me on data, GIS and the pitch.</p></li>
+      <li><span class="meta">Copy</span><h3>A Shakespeare draft that didn’t ship</h3><p>The launch caption went through a Pokémon battle version, a “Hark! The Earth doth dance” version, and finally the plain one that people actually read.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Timeline ===== -->
+<section class="section" aria-labelledby="s7">
+  <div class="wrap">
+    <div class="head"><span class="no">07 · Timeline</span><h2 id="s7">Eighteen days</h2></div>
+    <ol class="tl">
+      <li><span class="when">30 Oct</span><p>Mayon erupts. Challenge picked and scoped to the river channels.</p></li>
+      <li><span class="when">31 Oct</span><p>Brief, requirements, design and test plan. Repository, pipeline and NASA Earthdata access; first pre-eruption pairs.</p></li>
+      <li><span class="when">1 Nov</span><p>Detection rule locked. Channels checked in Google Earth Pro. Panama chosen as the test site. Channel timeline live.</p></li>
+      <li><span class="when">2–5 Nov</span><p>Field-map design with Relief and Satellite modes; basketball-court areas; judge-facing fixes with 838 tests; new logo; tasks delegated.</p></li>
+      <li><span class="when">6–11 Nov</span><p>Mock judging panel review; usability gap review; team meeting deck.</p></li>
+      <li><span class="when">14 Nov</span><p>First post-eruption passes published. 3D view live for Mayon and Panama.</p></li>
+      <li class="big"><span class="when">14–15 Nov</span><p>Local event and judging in Legazpi City. Town reports live for 12 towns.</p></li>
+      <li><span class="when">15–17 Nov</span><p>NASA submission, pitch deck, demo video, social kit and public launch.</p></li>
+      <li class="big"><span class="when">Results</span><p>Challenge winner, 2nd Runner Up, Best Local Disaster Insight and Global Nominee.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Learned ===== -->
+<section class="section" aria-labelledby="s8">
+  <div class="wrap">
+    <div class="head"><span class="no">08 · What I learned</span><h2 id="s8">What I’d keep doing</h2></div>
+    <ul class="learn body" style="margin-left:174px">
+      <li><b>Decide the rule before you see the answer.</b><p>Freezing the thresholds early meant I could trust the result, and defend it, even when the answer was “not yet clear”.</p></li>
+      <li><b>Honest limits make a stronger pitch.</b><p>Saying what the radar can’t show yet made everything else more believable to judges.</p></li>
+      <li><b>Ground truth beats more features.</b><p>Four checked channels are worth more than ten guessed ones.</p></li>
+      <li><b>Directing AI is a real skill.</b><p>Claude Code wrote most of the code from my plans. My job was the question, the plans, the review and knowing when to stop and check.</p></li>
+    </ul>
+    <div class="links" style="margin-left:174px">
+      <a class="btn btn--main" href="https://bontojamesrod.github.io/Mayon-Radar-Watch/" target="_blank" rel="noopener">Try Mayon Radar Watch ↗</a>
+      <a class="btn" href="../../index.html#work">← Back to all work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink-2);font-weight:400">Team Angkol Claude:</b> James Rod B. Bonto (project lead, Web GIS developer, data scientist), Lloyd Ariel B. Deputo (software architect, principal engineer), Andrel Jade A. Cabria (technical writer, scrum master), Hugh Benedict O. Abante (product designer, UX researcher).</p>
+    <p>Data: NASA–ISRO NISAR via ASF DAAC; Copernicus DEM GLO-30; OpenStreetMap contributors (ODbL); NAMRIA and PSA boundaries via OCHA; University of Panama landslide map. Satellite imagery: EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0). Award graphics: NASA Space Apps – Legazpi City. Mayon Radar Watch is a student project and not an official warning service; follow PHIVOLCS.</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Image viewer"><button type="button" id="lbClose">Close ✕</button><img id="lbImg" alt="" /><p id="lbCap"></p></dialog>
+<script>
+(() => {
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  document.querySelectorAll('main figure img').forEach(el => {
+    el.tabIndex = 0; el.setAttribute('role', 'button');
+    const open = () => { img.src = el.currentSrc || el.src; img.alt = el.alt; const fc = el.closest('figure').querySelector('figcaption'); cap.textContent = fc ? fc.textContent : el.alt; lb.showModal(); };
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>

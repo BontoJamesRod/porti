@@ -41,4 +41,8 @@ With reduced motion turned on, smooth scrolling, cursor movement, motes, cuts an
 
 ## Credits
 
-All archive images are public domain, from the open-access collections of the Metropolitan Museum of Art and the Art Institute of Chicago. Each one is credited in `plates.json` and in the site footer. Type is Newsreader and IBM Plex Mono. Motion uses GSAP and Lenis.
+All archive images are public domain, from the open-access collections of the Metropolitan Museum of Art and the Art Institute of Chicago. Each one is credited in `plates.json` and in the site footer.
+
+Mayon plate: Mayon Radar Watch, imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0). It is not public domain; keep this credit wherever it appears.
+
+Type is Newsreader and IBM Plex Mono. Motion uses GSAP and Lenis.

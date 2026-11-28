@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FirstPR · Case study · James Rod Bonto</title>
+<meta name="description" content="How I built FirstPR, an AI agent that finds beginner-friendly GitHub issues, checks them against the real code, and writes a starter brief. Named a file the real fix changed on 23 of 25 hard eval issues." />
+<meta property="og:title" content="FirstPR · Case study" />
+<meta property="og:description" content="An AI agent that checks an open-source issue against the real code before recommending it." />
+<meta property="og:image" content="img/web-ui.webp" />
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --bg:#2e343c; --bg-2:#363d46; --ink:#eef0f2; --ink-2:#b8c0c8; --ink-3:#8e98a3;
+  --line:rgb(238 240 242 / .12); --accent:#f0a27a;
+  --serif:'Newsreader','Iowan Old Style',Georgia,serif;
+  --mono:'Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --gutter:clamp(16px,4vw,48px); --measure:66ch;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+h1,h2,h3,p,figure,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+code{font-family:var(--mono);font-size:.82em;background:var(--bg-2);padding:1px 6px;border-radius:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;padding:8px 16px;border-radius:8px;background:var(--ink);color:var(--bg)}
+.skip:focus{top:16px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;line-height:1.5}
+.meta{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--gutter);
+  background:linear-gradient(rgb(20 24 30 / .72),rgb(20 24 30 / 0));font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.top a{text-decoration:none;color:#f4efe6}
+.top nav{display:flex;gap:22px}
+
+/* hero: type-led, with the app below it */
+.hero{padding:132px var(--gutter) 24px}
+.hero__inner{max-width:1100px;margin:0 auto}
+.hero h1{font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.02em;margin:14px 0 18px}
+.hero .lede{font-size:clamp(20px,2.2vw,25px);line-height:1.45;max-width:40ch;color:#e9ecef}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;padding:7px 12px;border:1px solid rgb(255 255 255 / .28);border-radius:999px;background:rgb(20 24 30 / .45)}
+.chip--hot{border-color:var(--accent);color:#ffd9c4}
+.hero figure{margin:44px 0 0}
+
+/* layout */
+main{display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--gutter)}
+.section{padding:88px 0 24px;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;margin-bottom:28px}
+.head .no{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.head h2{font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.01em}
+.body{margin-left:174px;max-width:var(--measure)}
+.body p{margin-bottom:1em;color:var(--ink)}
+.body p.soft{color:var(--ink-2)}
+@media (max-width:760px){.head{grid-template-columns:1fr;gap:6px}.body,.learn,.links{margin-left:0!important}}
+
+/* facts and numbers */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin:8px 0 8px}
+.facts dt{margin-bottom:6px}
+.facts dd{font-size:17px;line-height:1.5;color:var(--ink)}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:36px 0 8px}
+.nums div{padding:22px 0}
+.nums b{display:block;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;margin-bottom:8px;font-variant-numeric:lining-nums}
+.nums span{color:var(--ink-2);font-size:15px;line-height:1.4;display:block;padding-right:14px}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}}
+
+/* results table */
+.table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:17px}
+.table th,.table td{text-align:left;padding:14px 12px 14px 0;border-top:1px solid var(--line);vertical-align:baseline}
+.table th{font-weight:400;color:var(--ink-2)}
+.table td{font-variant-numeric:tabular-nums}
+.table td b{font-weight:500;color:#ffd9c4}
+.table tr:last-child th,.table tr:last-child td{border-bottom:1px solid var(--line)}
+
+/* figures */
+figure{margin:28px 0 36px}
+figure img{width:100%;border-radius:10px;background:#20252c;cursor:zoom-in}
+figcaption{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;line-height:1.6;color:var(--ink-3);margin-top:10px;max-width:80ch}
+figcaption b{color:var(--ink-2);font-weight:400}
+
+/* steps */
+.steps{counter-reset:s;display:grid;margin:8px 0 8px}
+.steps li{display:grid;grid-template-columns:44px 170px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:4px}
+.steps h3{font-weight:500;font-size:19px}
+.steps p{color:var(--ink-2);font-size:17px}
+@media (max-width:760px){.steps li{grid-template-columns:36px 1fr}.steps li p{grid-column:2}}
+
+/* cards */
+.bts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0}
+.bts li{background:var(--bg-2);border-radius:12px;padding:22px 22px 20px}
+.bts h3{font-weight:500;font-size:20px;line-height:1.3;margin:8px 0 8px}
+.bts p{color:var(--ink-2);font-size:16.5px;line-height:1.55}
+@media (max-width:760px){.bts{grid-template-columns:1fr}}
+
+/* timeline */
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .when{font-family:var(--mono);font-size:13px;color:var(--ink-3);padding-top:4px}
+.tl p{font-size:17px;color:var(--ink)}
+.tl li.big p{color:#ffd9c4}
+@media (max-width:760px){.tl li{grid-template-columns:1fr;gap:2px}}
+
+.learn li{padding:14px 0;border-top:1px solid var(--line)}
+.learn b{font-weight:500}
+.learn p{color:var(--ink-2);font-size:17px;margin-top:4px}
+
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2)}
+.btn--main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--main:hover{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+
+footer{margin-top:72px;padding:40px var(--gutter) 56px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:14px}
+footer p{color:var(--ink-3);font-size:15px;line-height:1.55;max-width:90ch}
+
+/* lightbox */
+dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgb(10 12 16 / .9)}
+dialog img{max-width:96vw;max-height:88vh;border-radius:8px;margin:auto}
+dialog p{font-family:var(--mono);font-size:12.5px;color:#c9d0d6;margin-top:10px;text-align:center}
+dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#fff;background:rgb(255 255 255 / .12);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a href="../../index.html#work">← James Rod Bonto</a>
+  <nav aria-label="Project links">
+    <a href="https://firstpr.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+    <a href="https://github.com/BontoJamesRod/firstpr" target="_blank" rel="noopener">Code ↗</a>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero__inner">
+    <p class="meta" style="color:#d9dee3">Case study · AI agent · Python, MCP, Docker</p>
+    <h1 id="title">FirstPR</h1>
+    <p class="lede">An AI agent that finds your first open-source contribution, then reads the real code to check the issue is worth your time.</p>
+    <div class="status" role="list" aria-label="Status">
+      <span class="chip chip--hot" role="listitem">23 of 25 hard eval issues: right file named</span>
+      <span class="chip" role="listitem">CLI · MCP server · web app</span>
+      <span class="chip" role="listitem">Runs on free models</span>
+      <span class="chip" role="listitem">Live</span>
+    </div>
+    <figure><img src="img/web-ui.webp" width="1536" height="782" alt="The FirstPR web app: a serif headline, a short intro, a profile box with language and brief-count options, and example profiles." /><figcaption><b>The web app.</b> Say who you are; it searches, checks and writes you a starter brief.</figcaption></figure>
+  </div>
+</section>
+
+<main id="main">
+
+<!-- ===== Overview ===== -->
+<section class="section" aria-labelledby="s0">
+  <div class="wrap">
+    <div class="head"><span class="no">Overview</span><h2 id="s0">Most issue finders list issues. This one checks them.</h2></div>
+    <div class="body">
+      <p>“Good first issue” labels go stale. The issue is often vague, already claimed, or quietly fixed by a pull request nobody linked. A new contributor finds that out only after an evening of setup.</p>
+      <p>FirstPR reads the thread, clones the repository, opens the code the issue is about, and only then writes a <em>starter brief</em>: what’s broken, which files to open, how to run the project, and where to start. With Docker running, it can install the project and reproduce the bug in a locked-down container.</p>
+      <p class="soft">I designed and built it alone: the agent loop, the tools and their guardrails, the evaluation suite and the web app. I directed Claude Code to write much of the code from my plans and reviewed every change.</p>
+    </div>
+
+    <div class="nums" role="list">
+      <div role="listitem"><b>92%</b><span>hard-set issues where the brief named a file the real fix changed (23 of 25)</span></div>
+      <div role="listitem"><b>84%</b><span>of briefs listed the right file first</span></div>
+      <div role="listitem"><b>53 s</b><span>median time per issue in the eval</span></div>
+      <div role="listitem"><b>136</b><span>offline tests, run on Ubuntu and Windows in CI</span></div>
+      <div role="listitem"><b>$0</b><span>to run the live demo, on a free model tier</span></div>
+    </div>
+
+    <dl class="facts">
+      <div><dt class="meta">My role</dt><dd>Solo developer: design, agent, evals, web app</dd></div>
+      <div><dt class="meta">When</dt><dd>27–28 Nov 2026; v0.2.0 released</dd></div>
+      <div><dt class="meta">Models</dt><dd>Claude (tool runner), or Gemini and Groq on free keys</dd></div>
+      <div><dt class="meta">Stack</dt><dd>Python, FastAPI, Server-Sent Events, Docker</dd></div>
+      <div><dt class="meta">Protocols</dt><dd>Model Context Protocol, GitHub REST API</dd></div>
+      <div><dt class="meta">Quality</dt><dd>pytest, GitHub Actions, MIT licence</dd></div>
+    </dl>
+    <div class="links">
+      <a class="btn btn--main" href="https://firstpr.onrender.com" target="_blank" rel="noopener">Open the live demo ↗</a>
+      <a class="btn" href="https://github.com/BontoJamesRod/firstpr" target="_blank" rel="noopener">Source code ↗</a>
+      <a class="btn" href="files/James_Rod_Bonto_FirstPR_Project_Portfolio.pdf" target="_blank" rel="noopener">Project portfolio (PDF) ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section class="section" aria-labelledby="s1">
+  <div class="wrap">
+    <div class="head"><span class="no">01 · Result</span><h2 id="s1">Measured against the fixes people actually merged</h2></div>
+    <div class="body">
+      <p>I built an eval from real issues that a merged pull request later fixed. The agent gets the issue and the code <em>as it was before the fix</em>: no thread, no search, clone pinned to the pre-fix commit. It wins if its brief names a file the real fix changed.</p>
+      <p class="soft">The hard set is 25 issues from repositories with 50+ stars, including WordPress/gutenberg, SciTools/iris and microsoft/PyRIT, where the issue text doesn’t say which file to change, so the agent has to find it.</p>
+    </div>
+    <div class="body">
+      <table class="table">
+        <thead><tr><th scope="col">Hard set, 25 issues</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Named a file the real fix changed</th><td><b>23 / 25</b> (92%; 96% counting new files’ folders)</td></tr>
+          <tr><th scope="row">First-listed file was right</th><td>84%</td></tr>
+          <tr><th scope="row">Precision, code files</th><td>65%</td></tr>
+          <tr><th scope="row">Median time per issue</th><td>53 s</td></tr>
+        </tbody>
+      </table>
+      <p class="mono" style="color:var(--ink-3)">Easy set (23 issues, most of which name the file): 23 of 23 hits, 96% top-1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== How it works ===== -->
+<section class="section" aria-labelledby="s2">
+  <div class="wrap">
+    <div class="head"><span class="no">02 · How it works</span><h2 id="s2">The model chooses the next step</h2></div>
+    <div class="body"><p>I give the model tools and a goal, not a script. It decides which issues to look at, which files to read, and when an issue isn’t worth it. Two agent loops, one for Claude and one for free OpenAI-compatible models, drive the same tools.</p></div>
+    <ol class="steps">
+      <li><h3>Search</h3><p>GitHub issue search for open, unassigned, labelled issues, filtered by language and stars.</p></li>
+      <li><h3>Read the thread</h3><p>The full discussion and linked pull requests, so it skips claimed or already-fixed work.</p></li>
+      <li><h3>Clone and read</h3><p>A shallow clone, then read-only listing, reading and searching, confined to the clone.</p></li>
+      <li><h3>Run (optional)</h3><p>Installs and tests inside a Docker sandbox: no network after install, all capabilities dropped, CPU, memory and time limits.</p></li>
+      <li><h3>Submit</h3><p>A structured brief that is checked before it is accepted, and rejected back to the model if it isn’t grounded.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Honest ===== -->
+<section class="section" aria-labelledby="s3">
+  <div class="wrap">
+    <div class="head"><span class="no">03 · Keeping it honest</span><h2 id="s3">Prompts aren’t enough, so the code enforces it</h2></div>
+    <div class="body">
+      <p><b>Every cited file must exist.</b> <code>submit_brief</code> rejects a brief that names a file not in the clone, an issue URL that isn’t a real issue in that repository, or an issue already briefed. The error goes back to the model, which fixes it.</p>
+      <p><b>Already-fixed issues are caught in code.</b> On the live demo a free model briefed an issue whose fix had been merged without closing it. Now the brief is rejected unless it names that pull request and says what’s left.</p>
+      <p><b>The brief says how it was checked:</b> reproduced, tests run, or read only, with the evidence.</p>
+      <p><b>I report the weak spot.</b> Precision is the lowest number: briefs name extra related files. The sets are small, so I quote the interval and the misses, not just the headline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Product ===== -->
+<section class="section" aria-labelledby="s4">
+  <div class="wrap">
+    <div class="head"><span class="no">04 · The product</span><h2 id="s4">A brief you can start from</h2></div>
+    <figure><img loading="lazy" src="img/web-brief.webp" width="1536" height="782" alt="A FirstPR brief card for AutonomousVehicleControlBeginnersGuide #325: title, difficulty Trivial, a Bug reproduced in a sandbox tag, then why it fits you and what's going on, with code references." /><figcaption><b>A real brief.</b> The agent reproduced the bug in a Docker sandbox and found a side effect the issue missed.</figcaption></figure>
+    <ul class="bts">
+      <li><span class="meta">In the browser</span><h3>Web app</h3><p>Live progress over Server-Sent Events, a labelled activity timeline, and spend caps per run, per visitor and per day. It never runs code.</p></li>
+      <li><span class="meta">In Claude Code</span><h3>MCP server</h3><p>The same tools over the Model Context Protocol, so it runs inside Claude Code on a subscription with no API key.</p></li>
+      <li><span class="meta">In a terminal</span><h3>CLI</h3><p><code>firstpr find --profile "beginner, knows Python"</code> on a free Gemini or Groq key.</p></li>
+      <li><span class="meta">For measuring</span><h3>Eval harness</h3><p>Builds datasets from merged fixes, runs the agent on the pre-fix commit, and scores every brief.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Decisions ===== -->
+<section class="section" aria-labelledby="s5">
+  <div class="wrap">
+    <div class="head"><span class="no">05 · Decisions</span><h2 id="s5">Fourteen written down, a few worth telling</h2></div>
+    <ul class="bts">
+      <li><span class="meta">001</span><h3>Own the agent loop</h3><p>Instead of a hosted agent service, so I could add cost caps, streaming, a stop-on-abandon rule and the grounding checks.</p></li>
+      <li><span class="meta">002</span><h3>Read-only first, run code later</h3><p>The agent shipped able only to read. Running code came next, behind a sandbox, once the reading was trustworthy.</p></li>
+      <li><span class="meta">004</span><h3>Failures become tool errors</h3><p>Expected failures come back to the model as results, so it recovers by trying another repo instead of crashing the run.</p></li>
+      <li><span class="meta">013</span><h3>A second loop for free models</h3><p>Groq’s free tier allows 8,000 tokens a minute, so older tool results are trimmed to stay under it and the demo costs nothing.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Timeline ===== -->
+<section class="section" aria-labelledby="s6">
+  <div class="wrap">
+    <div class="head"><span class="no">06 · Timeline</span><h2 id="s6">Two days, 53 commits</h2></div>
+    <ol class="tl">
+      <li><span class="when">27 Nov</span><p>v0.1.0: a CLI agent that searches, clones and reads code, and writes structured briefs.</p></li>
+      <li><span class="when">27 Nov</span><p>MCP server for Claude Code, then the Docker sandbox and a sandbox-verified example brief.</p></li>
+      <li><span class="when">27 Nov</span><p>Eval suite on real fixes: a 23-issue easy set, then a 25-issue hard set.</p></li>
+      <li><span class="when">28 Nov</span><p>Web app with live progress and cost caps; grounding checks; deploy config; hard-set results and an A/B test of the search tips.</p></li>
+      <li><span class="when">28 Nov</span><p>Free-model loop for Gemini and Groq; merged-fix check; web app redesign.</p></li>
+      <li class="big"><span class="when">28 Nov</span><p>Live demo on a free tier and v0.2.0 under the MIT licence.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Learned ===== -->
+<section class="section" aria-labelledby="s7">
+  <div class="wrap">
+    <div class="head"><span class="no">07 · What I learned</span><h2 id="s7">What I’d keep doing</h2></div>
+    <ul class="learn body">
+      <li><b>Measure before you tune.</b><p>The eval turned “it seems to work” into a number, and showed exactly which miss a prompt change fixed.</p></li>
+      <li><b>Enforce in code what you can’t trust to a prompt.</b><p>A check that rejects an ungrounded brief beats any instruction asking the model not to make things up.</p></li>
+      <li><b>Say the weak number out loud.</b><p>Precision is the weak spot, and naming it makes the strong numbers believable.</p></li>
+      <li><b>Directing AI is a real skill.</b><p>Claude Code wrote much of the code from my plans. My job was the design, the guardrails, the review and the measuring.</p></li>
+    </ul>
+    <div class="links" style="margin-left:174px">
+      <a class="btn btn--main" href="https://firstpr.onrender.com" target="_blank" rel="noopener">Try FirstPR ↗</a>
+      <a class="btn" href="../../index.html#work">← Back to all work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>FirstPR is open source under the MIT licence. Briefs are AI-written, so check them against the issue before you start. Eval numbers are from 28 November 2026; the sets are small (25 and 23 issues), and the full results, including every miss, are in the repository.</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Image viewer"><button type="button" id="lbClose">Close ✕</button><img id="lbImg" alt="" /><p id="lbCap"></p></dialog>
+<script>
+(() => {
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  document.querySelectorAll('figure img').forEach(el => {
+    el.tabIndex = 0; el.setAttribute('role', 'button');
+    const open = () => { img.src = el.currentSrc || el.src; img.alt = el.alt; const fc = el.closest('figure').querySelector('figcaption'); cap.textContent = fc ? fc.textContent : el.alt; lb.showModal(); };
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>
