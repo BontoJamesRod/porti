@@ -223,6 +223,15 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
   transition: background-size .4s var(--ease);
 }
 .mail:hover { background-size: 100% 1px; }
+.contact-facts { margin-top: 0; }
+.contact-facts dd { overflow-wrap: anywhere; }
+.contact-facts a, .inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .16s var(--ease); }
+.contact-facts a:hover, .inline-link:hover { text-decoration-color: currentColor; }
+.resume {
+  width: fit-content; padding: 12px 20px; border: 1px solid var(--ink-3); border-radius: 999px;
+  font: 400 13px/16px var(--mono); color: var(--ink); transition: background-color .16s var(--ease), color .16s var(--ease);
+}
+.resume:hover { background: var(--ink); color: var(--bg); }
 .socials { display: flex; flex-wrap: wrap; gap: 24px; }
 .socials a { color: var(--ink-2); transition: color .16s var(--ease); }
 .socials a:hover { color: var(--ink); }
