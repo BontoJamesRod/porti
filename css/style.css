@@ -87,8 +87,8 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 }
 
 /* ── reels ─────────────────────────────────────────────────── */
-.reel { position: relative; height: calc(var(--frames, 4) * 60vh + 100vh); }
-.reel--hero { height: 150vh; }
+.reel { position: relative; height: calc(var(--frames, 4) * 15vh + 100vh); }
+.reel--hero { height: 112vh; }
 .reel__stage {
   position: sticky; top: 0;
   height: 100vh; height: 100svh;
@@ -146,6 +146,9 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
   text-shadow: 0 1px 24px rgb(0 0 0 / .25);
 }
 .reel__lede { margin-top: 20px; max-width: 32rem; font-size: 20px; line-height: 30px; color: var(--ink-2); }
+/* the short way in, for recruiters: same pill as the résumé button */
+.quicklook { pointer-events: auto; position: relative; display: inline-block; margin-top: 24px; padding: 12px 20px; border: 1px solid var(--ink-3); border-radius: 999px; font: 400 13px/16px var(--mono); color: var(--ink); transition: background-color .16s var(--ease), color .16s var(--ease); }
+.quicklook:hover { background: var(--ink); color: var(--bg); }
 .reel__caption {
   flex: 0 0 auto; max-width: 300px;
   display: grid; grid-template-columns: auto 1fr; gap: 12px;
@@ -155,7 +158,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 .reel__count { color: var(--ink); }
 
 @media (max-width: 720px) {
-  .reel { height: calc(var(--frames, 4) * 50vh + 100vh); }
+  .reel { height: calc(var(--frames, 4) * 12vh + 100vh); }
   .reel__third { flex-direction: column; align-items: flex-start; gap: 16px; padding: 128px var(--gutter) 96px; }
   .reel__lede { font-size: 18px; line-height: 28px; }
 }
@@ -217,7 +220,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 .timeline__when { font: 400 13px/28px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .timeline h3 { font-size: 24px; line-height: 32px; }
 .timeline p { margin-top: 4px; color: var(--ink-2); }
-.timeline__link { display: inline-block; margin-top: 6px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .16s var(--ease); }
+.timeline__link { display: inline-block; margin: 6px 16px 0 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .16s var(--ease); }
 .timeline__link:hover { text-decoration-color: currentColor; }
 @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 4px; } }
 

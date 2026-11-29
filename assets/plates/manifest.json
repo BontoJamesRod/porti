@@ -673,5 +673,130 @@
    842,
    1070
   ]
+ },
+ {
+  "id": "noon-accelerate-work",
+  "phase": "noon",
+  "title": "Call with Accelerate CPD",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "my own screenshot, Accelerate CPD internship",
+  "plate": 28,
+  "focus": [
+   51.0,
+   45.3
+  ],
+  "size": [
+   960,
+   462
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   551
+  ]
+ },
+ {
+  "id": "noon-kmap",
+  "phase": "noon",
+  "title": "K-Map Solver",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "screenshot of my own project",
+  "plate": 29,
+  "focus": [
+   50.5,
+   47.3
+  ],
+  "size": [
+   960,
+   600
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   695
+  ]
+ },
+ {
+  "id": "noon-kaligtasan",
+  "phase": "noon",
+  "title": "Kaligtasan ID",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "screenshot of my own project",
+  "plate": 30,
+  "focus": [
+   51.5,
+   47.1
+  ],
+  "size": [
+   620,
+   900
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   759,
+   1070
+  ]
+ },
+ {
+  "id": "noon-bupnavi",
+  "phase": "noon",
+  "title": "BUP Navi",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "screenshot of my own project; map data OpenStreetMap contributors",
+  "plate": 31,
+  "focus": [
+   50.0,
+   46.5
+  ],
+  "size": [
+   960,
+   493
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   584
+  ]
+ },
+ {
+  "id": "noon-laundry",
+  "phase": "noon",
+  "title": "Laundry Service team",
+  "by": "Laundry Service team",
+  "year": "2026",
+  "source": "team photo, TESDA Programming (Java) NC III",
+  "plate": 32,
+  "focus": [
+   49.3,
+   46.0
+  ],
+  "size": [
+   960,
+   720
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   820
+  ]
  }
 ]

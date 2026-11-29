@@ -268,6 +268,51 @@
       "by": "James Rod Bonto",
       "year": "2026",
       "source": "my own project portfolio PDF"
+    },
+    {
+      "id": "noon-accelerate-work",
+      "phase": "noon",
+      "file": "noon-accelerate-work.jpg",
+      "title": "Call with Accelerate CPD",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "my own screenshot, Accelerate CPD internship"
+    },
+    {
+      "id": "noon-kmap",
+      "phase": "noon",
+      "file": "noon-kmap.jpg",
+      "title": "K-Map Solver",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "screenshot of my own project"
+    },
+    {
+      "id": "noon-kaligtasan",
+      "phase": "noon",
+      "file": "noon-kaligtasan.jpg",
+      "title": "Kaligtasan ID",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "screenshot of my own project"
+    },
+    {
+      "id": "noon-bupnavi",
+      "phase": "noon",
+      "file": "noon-bupnavi.jpg",
+      "title": "BUP Navi",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "screenshot of my own project; map data OpenStreetMap contributors"
+    },
+    {
+      "id": "noon-laundry",
+      "phase": "noon",
+      "file": "noon-laundry.jpg",
+      "title": "Laundry Service team",
+      "by": "Laundry Service team",
+      "year": "2026",
+      "source": "team photo, TESDA Programming (Java) NC III"
     }
   ],
   "cutouts": [

@@ -608,7 +608,11 @@
     const qx = gsap.quickTo(peek, 'x', { duration: 0.5, ease: EASE });
     const qy = gsap.quickTo(peek, 'y', { duration: 0.5, ease: EASE });
     const list = document.querySelector('.index');
-    list.addEventListener('pointermove', (e) => { qx(e.clientX + 24); qy(e.clientY); });
+    // x is the card's centre, y its top edge; keep the whole card inside the window, even on the last rows
+    const peekX = (cx) => Math.min(Math.max(cx + 24, peek.offsetWidth / 2 + 12), innerWidth - peek.offsetWidth / 2 - 12);
+    const peekY = (cy) => Math.min(Math.max(cy, 12), innerHeight - peek.offsetHeight - 12);
+    list.addEventListener('pointermove', (e) => { qx(peekX(e.clientX)); qy(peekY(e.clientY)); });
+    pimg.addEventListener('load', () => qy(peekY(gsap.getProperty(peek, 'y'))));
     // the nearest data-preview wins, so a row's description can show its own plate (the PDF)
     const plateSrc = (id) => `assets/plates/${id}-print.webp`;
     list.addEventListener('pointerover', (e) => {
@@ -620,7 +624,7 @@
     }, { once: true });
     document.querySelectorAll('.index__row').forEach((row) => {
       row.addEventListener('pointerenter', (e) => {
-        gsap.set(peek, { x: e.clientX + 24, y: e.clientY });
+        gsap.set(peek, { x: peekX(e.clientX), y: peekY(e.clientY) });
         gsap.to(peek, { opacity: 1, scale: 1, rotate: -3, duration: 0.3, ease: EASE, overwrite: 'auto' });
       });
     });

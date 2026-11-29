@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>James Rod Bonto · Portfolio</title>
+<meta name="description" content="James Rod Bonto: full-stack developer and Computer Engineering student. Projects, experience, skills, résumé and contact on one page." />
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b; --line:#e5e5ea;
+  --blue:#0066cc; --blue-btn:#0071e3; --soft:#e8e8ed;
+  --shadow:0 1px 2px rgb(0 0 0 / .04), 0 4px 16px rgb(0 0 0 / .05);
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --ink-2:#a1a1a6; --ink-3:#8e8e93; --line:#2c2c2e; --blue:#2997ff; --soft:#2c2c2e; --shadow:none; }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.47 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue-btn);outline-offset:2px;border-radius:8px}
+
+/* frosted top bar */
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav__in{max-width:760px;margin:0 auto;padding:0 16px;height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.nav__name{color:var(--ink);font-weight:600}
+.nav__links{display:flex;gap:18px}
+.nav__links a{color:var(--ink-2)}
+.nav__links a:hover{color:var(--ink);text-decoration:none}
+@media (max-width:520px){.nav__links a.opt{display:none}}
+
+.page{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+section{margin-top:28px;scroll-margin-top:64px}
+h2{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:0 0 10px 4px}
+
+/* profile */
+.profile{padding:24px}
+.profile__top{display:flex;gap:16px;align-items:center}
+.photo{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--soft)}
+h1{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.role{color:var(--ink-2);font-size:15px;margin-top:2px}
+.bio{margin-top:16px;color:var(--ink);max-width:58ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-size:14px;padding:7px 16px;border-radius:980px;background:var(--soft);color:var(--ink)}
+.pill:hover{text-decoration:none;filter:brightness(.96)}
+.pill--blue{background:var(--blue-btn);color:#fff}
+
+/* highlights */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{padding:14px 16px}
+.tile b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.tile span{display:block;color:var(--ink-2);font-size:13px;margin-top:2px}
+@media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proj{padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.proj h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.proj p{color:var(--ink-2);font-size:14px;flex:1}
+.proj a{font-size:14px;margin-top:6px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* lists */
+.rows li,.rows div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 18px;border-top:1px solid var(--line)}
+.rows li:first-child,.rows div:first-child{border-top:0}
+.rows b{font-weight:600;font-size:15px}
+.rows span{color:var(--ink-2);font-size:14px;grid-column:1}
+.rows .when{color:var(--ink-3);font-size:13px;grid-column:2;grid-row:1;white-space:nowrap}
+.rows dd{color:var(--ink-2);font-size:14px;grid-column:1 / -1}
+
+.contact{padding:18px}
+.contact p{color:var(--ink-2);font-size:14px}
+.contact .actions{margin-top:12px}
+.foot{color:var(--ink-3);font-size:12px;text-align:center;margin-top:28px}
+.foot a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__name" href="../index.html">James Rod Bonto</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="opt" href="#projects">Projects</a>
+      <a class="opt" href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="../index.html">Full site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="card profile">
+    <div class="profile__top">
+      <img class="photo" src="img/profile.webp" width="480" height="480" alt="James Rod Bonto" />
+      <div>
+        <h1>James Rod Bonto</h1>
+        <p class="role">Full-stack developer · Computer Engineering student</p>
+      </div>
+    </div>
+    <p class="bio">I build web apps, Python data and GIS pipelines, and AI agents, and take them from the data model to production. Based in Albay, Philippines.</p>
+    <div class="actions">
+      <a class="pill pill--blue" href="../assets/James_Rod_Bonto_Resume.pdf" download>Download résumé</a>
+      <a class="pill" href="mailto:jamesrodbobier.bonto24@bicol-u.edu.ph">Email</a>
+      <a class="pill" href="https://github.com/BontoJamesRod" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/james-rod-bonto-2a6910386/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-highlights">
+    <h2 id="h-highlights">Highlights</h2>
+    <ul class="tiles">
+      <li class="card tile"><b>Global Nominee</b><span>NASA Space Apps 2026</span></li>
+      <li class="card tile"><b>ML Intern</b><span>FlyRank AI, now</span></li>
+      <li class="card tile"><b>Java NC III</b><span>TESDA certified</span></li>
+      <li class="card tile"><b>Dean’s Lister</b><span>Bicol University</span></li>
+    </ul>
+  </section>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+    <div class="grid">
+      <article class="card proj"><h3>Mayon Radar Watch</h3><p>Web GIS on NISAR satellite radar. Challenge winner, 2nd Runner Up of 46 teams, Global Nominee.</p><a href="../projects/mayon-radar-watch/">Case study ›</a></article>
+      <article class="card proj"><h3>Accelerate TMS</h3><p>Role-based task management system. Sole developer; in daily use at Accelerate CPD.</p><a href="../projects/accelerate-tms/">Case study ›</a></article>
+      <article class="card proj"><h3>FirstPR</h3><p>AI agent that checks open-source issues against the real code before recommending them.</p><a href="../projects/firstpr/">Case study ›</a></article>
+      <article class="card proj"><h3>K-Map Solver</h3><p>Logic minimization tool with step-by-step solutions.</p><a href="https://bontojamesrod.github.io/kmap-solver/" target="_blank" rel="noopener">Open ↗</a></article>
+      <article class="card proj"><h3>BUP Navi</h3><p>Campus wayfinding map for BU Polangui; works offline.</p><a href="https://bontojamesrod.github.io/bupmapmapmap/" target="_blank" rel="noopener">Open ↗</a></article>
+      <article class="card proj"><h3>Kaligtasan ID</h3><p>Offline household QR IDs for evacuation centers.</p><a href="https://bontojamesrod.github.io/esmiringboys/" target="_blank" rel="noopener">Open ↗</a></article>
+      <article class="card proj"><h3>Laundry Service</h3><p>Java Swing and MySQL point-of-sale app; TESDA NC III team project.</p><a href="https://github.com/ncole042004-eng/Laundry-Service" target="_blank" rel="noopener">Code ↗</a></article>
+      <article class="card proj"><h3>NC III portfolio</h3><p>Programming (Java) NC III: certificates, competencies and industry learning.</p><a href="../projects/tesda-nc3/">View ›</a></article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience</h2>
+    <ul class="card rows">
+      <li><b>ML Engineering Intern</b><span>FlyRank AI · remote</span><span class="when">Aug 2026 – now</span></li>
+      <li><b>Project Lead, Team Angkol Claude</b><span>NASA Space Apps Challenge 2026</span><span class="when">Nov 2026</span></li>
+      <li><b>Full-Stack Developer Intern</b><span>Accelerate CPD</span><span class="when">Jul – Sep 2026</span></li>
+      <li><b>Lead Academic Director</b><span>BU ICpEP Student Edition</span><span class="when">2025 – now</span></li>
+      <li><b>Programming (Java) NC III</b><span>NRG Info-Tech Institute / TESDA</span><span class="when">May – Jul 2026</span></li>
+      <li><b>BS Computer Engineering</b><span>Bicol University Polangui · Dean’s Lister</span><span class="when">2024 – 2028</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <dl class="card rows">
+      <div><dt><b>Web</b></dt><dd>React, TypeScript, Node.js, Express, PostgreSQL, Prisma</dd></div>
+      <div><dt><b>Data and GIS</b></dt><dd>Python, Leaflet, MapLibre GL JS, satellite radar (NISAR)</dd></div>
+      <div><dt><b>AI agents</b></dt><dd>Claude API, Model Context Protocol, Docker sandboxes, evaluation</dd></div>
+      <div><dt><b>Also</b></dt><dd>Java, C, Verilog, microcontrollers, PCB design</dd></div>
+    </dl>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <div class="card contact">
+      <p>Tabaco City, Albay, Philippines · <a href="tel:+639270855245">0927 085 5245</a></p>
+      <div class="actions">
+        <a class="pill pill--blue" href="mailto:jamesrodbobier.bonto24@bicol-u.edu.ph">jamesrodbobier.bonto24@bicol-u.edu.ph</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">© 2026 James Rod Bonto · <a href="../index.html">See the full illustrated site</a></p>
+</main>
+</body>
+</html>
