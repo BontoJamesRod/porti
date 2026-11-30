@@ -28,6 +28,9 @@
   const damp = (k, dt) => 1 - Math.pow(1 - k, dt * 60); // frame-rate independent smoothing
   const pad = (n) => String(n).padStart(2, '0');
   const printUrl = (id) => `assets/plates/${id}-print.webp`;
+  // prints show at a few hundred pixels: most screens only need the small file
+  const printSrcset = (id) => `assets/plates/${id}-print-sm.webp 560w, ${printUrl(id)} ${PLATES[id].print[0]}w`;
+  const peekUrl = (id) => `assets/plates/${id}-print-sm.webp`;
 
   /* ── scenes ────────────────────────────────────────────────
      base:   the plate at the back, cut by scroll. page = whole open book, close = in on the plate
@@ -105,6 +108,8 @@
 
   /* ── state ─────────────────────────────────────────────── */
   let vw = innerWidth, vh = innerHeight, wh = innerHeight; // vh = stage height (svh), wh = window
+  // on-screen width of a print or cut-out, in vw (phones get bigger ones)
+  const layerWidth = (s, isPrint) => (vw < 720 ? Math.min(s.w * 2.3, isPrint ? 46 : 40) : s.w);
   let time = 0, scrollVel = 0, flutter = 0, lastScrollY = scrollY, scrollDelta = 0;
   let phaseNow = 'dawn', hovered = null, zTop = 10;
   const pointer = { x: vw / 2, y: wh / 2, nx: 0, ny: 0, sx: 0, sy: 0, active: false };
@@ -230,8 +235,10 @@
       img.loading = isHero ? 'eager' : 'lazy';
       img.draggable = false;
       img.alt = '';
+      img.sizes = layerWidth(spec, isPrint) + 'vw'; // before srcset, so the browser picks the small file from the start
       if (isPrint) {
         const p = PLATES[spec.id];
+        img.srcset = printSrcset(spec.id);
         img.src = printUrl(spec.id);
         img.width = p.print[0]; img.height = p.print[1];
         node.type = 'button';
@@ -239,6 +246,7 @@
         node.setAttribute('aria-label', spec.href ? `${p.title.replace(/\.$/, '')}. Open the Intelligent Vision event portfolio in a new tab` : `Open ${p.title}, ${p.by}, ${p.year}`);
       } else {
         const c = CUTOUTS[spec.id];
+        img.srcset = `assets/plates/${spec.id}-sm.webp 450w, assets/plates/${spec.id}.webp ${Math.max(...c.size)}w`;
         img.src = `assets/plates/${spec.id}.webp`;
         img.width = c.size[0]; img.height = c.size[1];
         node.setAttribute('aria-hidden', 'true');
@@ -331,8 +339,9 @@
   const mobile = () => vw < 720;
   function place(L) {
     const s = L.spec, m = mobile();
-    const w = m ? Math.min(s.w * 2.3, L.isPrint ? 46 : 40) : s.w;
+    const w = layerWidth(s, L.isPrint);
     L.node.style.width = w + 'vw';
+    L.img.sizes = w + 'vw';
     L.node.style.left = (m ? 50 + (s.x - 50) * 0.85 : s.x) + '%';
     L.node.style.top = (m ? 6 + s.y * 0.72 : s.y) + '%';
     L.hidden = m && L.isPrint && L.i > 2;
@@ -392,11 +401,19 @@
     c.ty += (L.tiltT.y - c.ty) * damp(0.12, dt);
     c.skew += (t.skew - c.skew) * damp(0.1, dt);
     L.swing *= 1 - damp(0.06, dt);
-    const tilt = L.isPrint ? ` perspective(900px) rotateX(${c.tx.toFixed(2)}deg) rotateY(${c.ty.toFixed(2)}deg)` : '';
-    const tr = `translate3d(calc(-50% + ${c.x.toFixed(1)}px), calc(-50% + ${c.y.toFixed(1)}px), 0)${tilt} rotate(${c.r.toFixed(2)}deg) skewY(${c.skew.toFixed(2)}deg) scale(${c.s.toFixed(3)})`;
+    // a flat transform is much cheaper to composite: only pay for 3D while a print is actually tilted
+    const tilted = L.isPrint && (Math.abs(c.tx) > 0.05 || Math.abs(c.ty) > 0.05);
+    const tilt = tilted ? ` perspective(900px) rotateX(${c.tx.toFixed(2)}deg) rotateY(${c.ty.toFixed(2)}deg)` : '';
+    const skew = Math.abs(c.skew) > 0.02 ? ` skewY(${c.skew.toFixed(2)}deg)` : '';
+    const tr = `translate3d(calc(-50% + ${c.x.toFixed(1)}px), calc(-50% + ${c.y.toFixed(1)}px), 0)${tilt} rotate(${c.r.toFixed(2)}deg)${skew} scale(${c.s.toFixed(3)})`;
     if (tr !== L.lastT) { L.node.style.transform = tr; L.lastT = tr; }
     const o = t.o.toFixed(3);
-    if (o !== L.lastO) { L.node.style.opacity = o; L.lastO = o; }
+    if (o !== L.lastO) {
+      L.node.style.opacity = o;
+      const shown = t.o > 0.002; // fully transparent layers stop being drawn at all
+      if (shown !== L.shown) { L.node.style.visibility = shown ? '' : 'hidden'; L.shown = shown; }
+      L.lastO = o;
+    }
     setInteractive(L, t.o > 0.6 && !L.hidden && !L.ghost && L.scene.active);
   }
 
@@ -556,6 +573,7 @@
               // the print now holds the scene you just left, and falls back onto the table
               const fp = PLATES[fromId];
               L.id = fromId;
+              L.img.srcset = printSrcset(fromId);
               L.img.src = printUrl(fromId);
               L.img.width = fp.print[0]; L.img.height = fp.print[1];
               L.node.setAttribute('aria-label', `Open ${fp.title}, ${fp.by}, ${fp.year}`);
@@ -787,7 +805,7 @@
   let sizeMotes = () => {};
   if (motes && !reduceMotion) {
     const ctx = motes.getContext('2d');
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = 0.6; // soft glows: drawn small and stretched, about a third of the pixels to fill each frame
     const sprites = {};
     for (const [k, { rgb: [r, g, b] }] of Object.entries(MOTES)) {
       const s = document.createElement('canvas'); s.width = s.height = 32;
@@ -908,13 +926,13 @@
     // the nearest data-preview wins, so a row's description can show its own plate (the PDF)
     list.addEventListener('pointerover', (e) => {
       const el = e.target.closest('[data-preview]');
-      if (el && pimg.getAttribute('src') !== printUrl(el.dataset.preview)) {
-        pimg.src = printUrl(el.dataset.preview);
+      if (el && pimg.getAttribute('src') !== peekUrl(el.dataset.preview)) {
+        pimg.src = peekUrl(el.dataset.preview);
         gsap.fromTo(pimg, { scale: 1.15 }, { scale: 1, duration: 0.6, ease: EASE });
       }
     });
     list.addEventListener('pointerenter', () => {
-      list.querySelectorAll('[data-preview]').forEach((el) => { new Image().src = printUrl(el.dataset.preview); });
+      list.querySelectorAll('[data-preview]').forEach((el) => { new Image().src = peekUrl(el.dataset.preview); });
     }, { once: true });
     document.querySelectorAll('.index__row').forEach((row) => {
       const no = row.querySelector('.index__no');

@@ -210,6 +210,8 @@ def build_print(p, rng, long_side=1000):
     out += rng.normal(0, 0.022, out.shape[:2])[..., None]
     img = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5))
     img.save(OUT / f"{p['id']}-print.webp", quality=74, method=6)
+    sm = img.copy(); sm.thumbnail((560, 560), Image.LANCZOS)   # what most screens actually need
+    sm.save(OUT / f"{p['id']}-print-sm.webp", quality=78, method=6)
     return [img.width, img.height]
 
 
@@ -249,6 +251,8 @@ def build_cutout(c, rng, long_side=900):
     else:
         img = img.crop(img.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox())
     img.save(OUT / f"{c['id']}.webp", quality=80, method=6)
+    sm = img.copy(); sm.thumbnail((450, 450), Image.LANCZOS)
+    sm.save(OUT / f"{c['id']}-sm.webp", quality=78, method=6)
     return {'id': c['id'], 'size': [img.width, img.height]}
 
 
