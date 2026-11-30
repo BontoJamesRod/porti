@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>James Rod Bonto · Portfolio</title>
   <meta name="description" content="Portfolio of James Rod Bonto, full-stack developer and Computer Engineering student from Albay, Philippines. Web GIS, data pipelines and AI agents." />
-  <meta name="theme-color" content="#3f4852" />
+  <meta name="theme-color" content="#3d4650" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="James Rod Bonto · Portfolio" />
+  <meta property="og:description" content="Full-stack developer and Computer Engineering student from Albay, Philippines. Web GIS, data pipelines and AI agents." />
+  <meta property="og:image" content="assets/plates/dawn-wave-sm.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d4650'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23f3e7d0'/%3E%3Crect x='4' y='20' width='24' height='1.5' fill='%233d4650'/%3E%3C/svg%3E" />
   <link rel="preload" href="vendor/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/plates/dawn-wave.webp" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="vendor/lenis.css" />
@@ -22,15 +28,21 @@
       <a href="#experience" data-scroll-to data-nav="experience">Experience</a>
       <a href="#contact" data-scroll-to data-nav="contact">Contact</a>
     </nav>
-    <p class="clock" aria-hidden="true">
-      <svg class="clock__dial" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" /><line class="clock__h" x1="10" y1="10" x2="10" y2="5" /><line class="clock__m" x1="10" y1="10" x2="10" y2="3" /></svg>
-      <span class="clock__time">05:40</span>
-    </p>
+    <div class="topbar__end">
+      <button class="sound" type="button" aria-pressed="false" hidden>
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound__label">Sound off</span>
+      </button>
+      <p class="clock" aria-hidden="true">
+        <svg class="clock__dial" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" /><line class="clock__h" x1="10" y1="10" x2="10" y2="5" /><line class="clock__m" x1="10" y1="10" x2="10" y2="3" /></svg>
+        <span class="clock__time">05:40</span>
+      </p>
+    </div>
   </header>
 
   <main id="top">
-    <!-- Each reel is a stack of photographed plates. Scrolling cuts between them;
-         the words in the lower third stay put while the pictures change. -->
+    <!-- Each reel: a plate at the back, cut by scroll; loose prints and paper
+         cut-outs on top. The words in the lower third stay while pictures change. -->
 
     <section class="chapter" data-phase="dawn" aria-label="Introduction">
       <div class="reel reel--hero" data-reel="hero">
@@ -38,9 +50,9 @@
           <div class="reel__plates"></div>
           <div class="reel__third">
             <div class="reel__words">
-              <h1 class="reel__title" data-reveal>James Rod Bonto</h1>
-              <p class="reel__lede" data-reveal>Full-stack developer and Computer Engineering student. Web GIS, data pipelines and AI agents, built in Albay, Philippines</p>
-              <a class="quicklook" href="recruiters/" data-reveal>Short on time? The one-page version →</a>
+              <h1 class="reel__title" data-reveal="words">James Rod Bonto</h1>
+              <p class="reel__lede" data-reveal="lines">Full-stack developer and Computer Engineering student. Web GIS, data pipelines and AI agents, built in Albay, Philippines</p>
+              <a class="quicklook" href="recruiters/">Short on time? The one-page version →</a>
             </div>
             <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
           </div>
@@ -54,18 +66,18 @@
           <div class="reel__plates"></div>
           <div class="reel__third">
             <div class="reel__words">
-              <p class="reel__time">First light, 07:00</p>
-              <h2 id="about-title" class="reel__title" data-reveal>About</h2>
+              <p class="reel__time" data-reveal="scramble">First light, 07:00</p>
+              <h2 id="about-title" class="reel__title" data-reveal="words">About</h2>
             </div>
             <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
           </div>
         </div>
       </div>
       <div class="body body--about">
-        <p class="lead" data-reveal>I build full-stack platforms, Python data and GIS pipelines, and AI agents, and I take them from the data model all the way to production.</p>
-        <p data-reveal>I led Team Angkol Claude to a challenge win at NASA Space Apps 2026 with Mayon Radar Watch, which reads NISAR radar to show where new volcanic material landed around Mayon. Before that, I was the sole engineer behind the platform Accelerate CPD now runs its daily operations on.</p>
-        <p data-reveal>On the web I work in React, TypeScript, Node.js, Express, PostgreSQL and Prisma. For data and remote sensing I use Python. For agents I use the Claude API and MCP. On the hardware side I use C, Verilog, microcontrollers and PCB design.</p>
-        <dl class="facts">
+        <p class="lead" data-reveal="lines">I build full-stack platforms, Python data and GIS pipelines, and AI agents, and I take them from the data model all the way to production.</p>
+        <p data-reveal="lines">I led Team Angkol Claude to a challenge win at NASA Space Apps 2026 with Mayon Radar Watch, which reads NISAR radar to show where new volcanic material landed around Mayon. Before that, I was the sole engineer behind the platform Accelerate CPD now runs its daily operations on.</p>
+        <p data-reveal="lines">On the web I work in React, TypeScript, Node.js, Express, PostgreSQL and Prisma. For data and remote sensing I use Python. For agents I use the Claude API and MCP. On the hardware side I use C, Verilog, microcontrollers and PCB design.</p>
+        <dl class="facts" data-rows>
           <div><dt>Based in</dt><dd>Albay, Philippines</dd></div>
           <div><dt>Focus</dt><dd>Full-stack, Web GIS, AI agents</dd></div>
           <div><dt>Now</dt><dd>ML Engineering Intern, FlyRank AI</dd></div>
@@ -80,15 +92,15 @@
           <div class="reel__plates"></div>
           <div class="reel__third">
             <div class="reel__words">
-              <p class="reel__time">Afternoon, 15:30</p>
-              <h2 id="work-title" class="reel__title" data-reveal>Selected work</h2>
+              <p class="reel__time" data-reveal="scramble">Afternoon, 15:30</p>
+              <h2 id="work-title" class="reel__title" data-reveal="words">Selected work</h2>
             </div>
             <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
           </div>
         </div>
       </div>
       <div class="body">
-        <ol class="index" role="list">
+        <ol class="index" role="list" data-rows>
           <li class="index__row" data-preview="noon-mayon">
             <div class="index__link index__link--split">
               <span class="index__no">01</span>
@@ -180,15 +192,15 @@
           <div class="reel__plates"></div>
           <div class="reel__third">
             <div class="reel__words">
-              <p class="reel__time">Dusk, 19:20</p>
-              <h2 id="experience-title" class="reel__title" data-reveal>Experience</h2>
+              <p class="reel__time" data-reveal="scramble">Dusk, 19:20</p>
+              <h2 id="experience-title" class="reel__title" data-reveal="words">Experience</h2>
             </div>
             <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
           </div>
         </div>
       </div>
       <div class="body">
-        <ol class="timeline" role="list">
+        <ol class="timeline" role="list" data-rows>
           <li><span class="timeline__when">Aug 2026 – now</span><div><h3>ML Engineering Intern, FlyRank AI</h3><p>Remote, on the AI team, working on machine learning engineering.</p></div></li>
           <li><span class="timeline__when">Nov 2026</span><div><h3>Project Lead, Team Angkol Claude</h3><p>NASA Space Apps Challenge 2026, Legazpi City. Led a team of four as Web GIS developer and data scientist on Mayon Radar Watch. Won the Dancing with the SARs challenge, plus 2nd Runner Up and Best Local Disaster Insight among 46 teams, and was named a Global Nominee for the Bicol Region. <a class="timeline__link" href="https://www.spaceappschallenge.org/2026/find-a-team/angkol-claude/?tab=project" target="_blank" rel="noopener">See our team submission ↗</a> <a class="timeline__link" href="projects/mayon-radar-watch/">Read the case study</a></p></div></li>
           <li><span class="timeline__when">Jul – Sep 2026</span><div><h3>Full-Stack Developer Intern, Accelerate CPD</h3><p>Led the digital modernization of the company's seminar operations and designed the analytics layer behind its management reporting. Sole engineer from data model to production; shipped in four weeks and adopted for daily operations. <a class="timeline__link" href="projects/accelerate-tms/">See the project</a></p></div></li>
@@ -206,15 +218,15 @@
           <div class="reel__plates"></div>
           <div class="reel__third">
             <div class="reel__words">
-              <p class="reel__time">Night, 23:00</p>
-              <h2 id="contact-title" class="reel__title" data-reveal>Say goodnight</h2>
+              <p class="reel__time" data-reveal="scramble">Night, 23:00</p>
+              <h2 id="contact-title" class="reel__title" data-reveal="words">Say goodnight</h2>
             </div>
             <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
           </div>
         </div>
       </div>
       <div class="body body--contact">
-        <p class="lead" data-reveal>Have a project, an internship, or a question? Leave a note before the lights go out.</p>
+        <p class="lead" data-reveal="lines">Have a project, an internship, or a question? Leave a note before the lights go out.</p>
         <a class="mail" href="mailto:jamesrodbobier.bonto24@bicol-u.edu.ph">Send me an email</a>
         <dl class="facts contact-facts">
           <div><dt>Email</dt><dd><a href="mailto:jamesrodbobier.bonto24@bicol-u.edu.ph">jamesrodbobier.bonto24@bicol-u.edu.ph</a></dd></div>
@@ -228,6 +240,7 @@
           <li><a href="https://www.facebook.com/jamesrod.bonto.9" target="_blank" rel="noopener">Facebook</a></li>
         </ul>
         <footer class="footer">
+          <button class="again" type="button" data-again>Back to first light</button>
           <p>© <span data-year>2026</span> James Rod Bonto</p>
           <p class="credits">Plates rephotographed from public-domain works at the Metropolitan Museum of Art and the Art Institute of Chicago, and from my own event photos and project screenshots. Mayon plate: Mayon Radar Watch, imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0). <span class="credits__list"></span></p>
         </footer>
@@ -235,14 +248,21 @@
     </section>
   </main>
 
+  <p class="hint" aria-hidden="true"><span class="hint__text">Open</span></p>
+  <div class="leak" aria-hidden="true"></div>
   <canvas class="motes" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/Draggable.min.js"></script>
+  <script src="vendor/InertiaPlugin.min.js"></script>
+  <script src="vendor/ScrambleTextPlugin.min.js"></script>
+  <script src="vendor/CustomEase.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
   <script src="js/plates.js"></script>
+  <script src="js/sound.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
