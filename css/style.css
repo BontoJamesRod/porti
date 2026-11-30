@@ -248,6 +248,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 .index__link--split a { display: block; transition: color .16s var(--ease); }
 .index__link--split:hover a:not(:hover) { color: var(--ink-3); }
 .index__link--split a:hover { color: var(--ink); }
+.index__also { margin-top: 24px; max-width: 64ch; font-size: 15px; line-height: 24px; color: var(--ink-3); }
 .index__pdf { margin-left: 8px; font: 400 11px/1 var(--mono); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
 @media (max-width: 720px) {
   .index__link { grid-template-columns: 32px 1fr auto; row-gap: 4px; }
