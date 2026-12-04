@@ -9,8 +9,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="James Rod Bonto · Portfolio" />
   <meta property="og:description" content="Full-stack developer and Computer Engineering student from Albay, Philippines. Web GIS, data pipelines and AI agents." />
-  <meta property="og:image" content="assets/plates/dawn-wave-sm.webp" />
+  <link rel="canonical" href="https://bontojamesrod.github.io/porti/" />
+  <meta property="og:url" content="https://bontojamesrod.github.io/porti/" />
+  <!-- share images must be absolute, and JPG: LinkedIn and Facebook ignore relative paths and may skip WebP -->
+  <meta property="og:image" content="https://bontojamesrod.github.io/porti/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="James Rod Bonto, full-stack developer, over a photographed plate of a sea at dawn" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bontojamesrod.github.io/porti/assets/og.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d4650'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23f3e7d0'/%3E%3Crect x='4' y='20' width='24' height='1.5' fill='%233d4650'/%3E%3C/svg%3E" />
   <link rel="preload" href="vendor/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/plates/dawn-wave.webp" as="image" fetchpriority="high" />
@@ -241,7 +248,11 @@
         <footer class="footer">
           <button class="again" type="button" data-again>Back to first light</button>
           <p>© <span data-year>2026</span> James Rod Bonto</p>
-          <p class="credits">Plates rephotographed from public-domain works at the Metropolitan Museum of Art and the Art Institute of Chicago, and from my own event photos and project screenshots. Mayon plate: Mayon Radar Watch, imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0). <span class="credits__list"></span></p>
+          <details class="credits">
+            <summary>Image credits (<span class="credits__count"></span>)</summary>
+            <p>Plates rephotographed from public-domain works at the Metropolitan Museum of Art and the Art Institute of Chicago, and from my own event photos and project screenshots. Mayon plate: Mayon Radar Watch, imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0).</p>
+            <ul class="credits__list" role="list"></ul>
+          </details>
         </footer>
       </div>
     </section>

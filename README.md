@@ -19,7 +19,19 @@ Each section is a stack of pictures on pictures. A photographed plate sits at th
 npm run dev
 ```
 
-Then open http://localhost:5173. It is a static site with no build step, so any static host works.
+Then open http://localhost:5173. `npm run dev` uses a tiny built-in Node server (`tools/serve.mjs`), so it works the same on Windows, macOS and Linux with no Python needed. It is a static site with no build step, so any static host works.
+
+## Test it
+
+```bash
+npm test
+```
+
+Runs 26 browser checks in about a minute: every page loads cleanly and passes an accessibility audit, the first screen stays under 2 MB, prints can be clicked, calm mode and its switch work, the page still shows if the script fails, and the phone layout holds. Each check names the bug it guards against. The first time on a new computer, run `npm install` and `npx playwright install chromium`.
+
+## Loading
+
+The first screen downloads about 1.7 MB (it was 4.5 MB). Only the hero's pictures load up front. Each later section starts loading its small plates a screen or two before you reach it, after the intro has finished, and swaps in the full-size plates only while it is on screen. On a slow connection, scrolling straight through never lands on an empty frame.
 
 ## Structure
 
@@ -33,6 +45,9 @@ Then open http://localhost:5173. It is a static site with no build step, so any 
 | `plates.json` | Every image used, with captions and crops |
 | `tools/rephoto.py` | Turns source images into plates, prints and cut-outs |
 | `tools/vendor.mjs` | Copies libraries and fonts from `node_modules` into `vendor/` |
+| `tools/serve.mjs` | The local server behind `npm run dev` and the tests |
+| `tests/smoke.mjs` | The browser checks behind `npm test` |
+| `assets/og.jpg` | The preview image shown when the link is shared |
 | `source/` | Original images |
 | `assets/plates/` | Generated images |
 | `vendor/` | GSAP (ScrollTrigger, SplitText, Draggable, Inertia, ScrambleText, CustomEase), Lenis and fonts, copied from npm |

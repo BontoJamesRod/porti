@@ -50,10 +50,9 @@
       prints: [
         { id: 'noon-lilies', x: 66, y: 22, w: 19, r: -5, d: 0.7 },
         { id: 'dusk-wheat', x: 84, y: 44, w: 17, r: 4, d: 1.0 },
-        { id: 'night-nocturne', x: 62, y: 56, w: 14, r: -2, d: 1.3 },
         { id: 'dawn-atkins', x: 14, y: 26, w: 11, r: 3, d: 0.9 },
       ],
-      cuts: [{ id: 'cut-fern', x: 96, y: 74, w: 15, r: -14, d: 1.7 }, { id: 'cut-moon', x: 40, y: 13, w: 6, r: 0, d: 0.4 }],
+      cuts: [{ id: 'cut-moon', x: 40, y: 13, w: 6, r: 0, d: 0.4 }],
     },
     about: {
       base: [['dawn-cliff', 'page'], ['dawn-atkins', 'close'], ['dawn-wave', 'close', [0.2, 0.15]]],
@@ -117,6 +116,10 @@
   const layerWidth = (s, isPrint) => (vw < 720 ? Math.min(s.w * 2.3, isPrint ? 46 : 40) : s.w);
   let time = 0, scrollVel = 0, flutter = 0, lastScrollY = scrollY, scrollDelta = 0;
   let phaseNow = 'dawn', hovered = null, zTop = 10;
+  // look-ahead loading waits until the intro has finished, so it never competes with the first screen
+  // (declared up here: scenes near the top ask to load while they are still being built)
+  let introDone = false;
+  const waiting = [];
   const pointer = { x: vw / 2, y: wh / 2, nx: 0, ny: 0, sx: 0, sy: 0, active: false };
   let burst = () => {};
 
@@ -183,9 +186,11 @@
     div.style.height = p.canvas[1] + 'px';
     const img = new Image(p.canvas[0], p.canvas[1]);
     img.decoding = 'async';
-    img.loading = eager ? 'eager' : 'lazy';
     img.alt = '';
-    img.src = `assets/plates/${id}${small ? '-sm' : ''}.webp`;
+    const url = `assets/plates/${id}${small ? '-sm' : ''}.webp`;
+    // Plates are 450 KB each. Browsers start "lazy" images up to ~2,500px early, which on this short
+    // page meant every section downloading on arrival, so off-screen plates get no address until warm().
+    if (eager) img.src = url; else img.dataset.src = url;
     div.appendChild(img);
     return div;
   }
@@ -218,7 +223,7 @@
     // the intro's quick cuts use the small plates: they are on screen for a blink
     scene.nodes = cfg.base.map(([id], i) => {
       const small = isHero && i > 0 && i < cfg.base.length - 1;
-      const div = plateNode(id, { small, eager: isHero || i === 0 });
+      const div = plateNode(id, { small, eager: isHero }); // other scenes load as they approach (warm), not on arrival
       holder.appendChild(div);
       return div;
     });
@@ -306,18 +311,47 @@
       trigger: el, start: 'top bottom', end: 'bottom top',
       onToggle: ({ isActive }) => {
         scene.active = isActive;
+        sharpen(scene, isActive);
         if (!isActive) scene.layers.forEach((L) => setInteractive(L, false));
       },
     });
-    // fetch and decode a scene's pictures a little before it arrives, so no cut lands on an empty frame
-    ScrollTrigger.create({ trigger: el, start: 'top bottom+=120%', once: true, onEnter: () => warm(scene) });
+    // fetch a scene's pictures a little before it arrives, so no cut lands on an empty frame:
+    // its first plate a screen ahead, the rest (and its prints) once it starts to come into view
+    ScrollTrigger.create({ trigger: el, start: 'top bottom+=200%', once: true, onEnter: () => warm(scene, 1) });
+    ScrollTrigger.create({ trigger: el, start: 'top bottom+=100%', once: true, onEnter: () => warm(scene) });
   });
 
-  function warm(scene) {
-    if (scene.warmed) return;
-    scene.warmed = true;
-    const imgs = [...scene.nodes.map((n) => n.firstChild), ...scene.layers.map((L) => L.img)];
-    imgs.forEach((img) => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
+  function warm(scene, count = Infinity) {
+    if (!introDone) { waiting.push([scene, count]); return; }
+    scene.nodes.slice(0, count).forEach((n) => {
+      const img = n.firstChild;
+      const url = img.dataset.src;
+      if (!url) return;
+      delete img.dataset.src;
+      // progressive: the small plate first (a quarter of the bytes, there almost at once); the full one
+      // follows only while the scene is on screen (sharpen), so a cut never lands on an empty frame
+      const small = url.replace(/(-sm)?\.webp$/, '-sm.webp');
+      img.fetchPriority = 'low'; // look-ahead must never slow the scene on screen
+      img.src = small;
+      if (small !== url) img.dataset.full = url;
+    });
+    if (count === Infinity) scene.layers.forEach((L) => { L.img.loading = 'eager'; });
+    if (scene.active) sharpen(scene);
+  }
+
+  // full-size plates download only for the scene on screen, and stop if it's scrolled away first,
+  // so a slow connection spends itself on what's coming rather than what's gone
+  function sharpen(scene, on = true) {
+    scene.nodes.forEach((n) => {
+      const img = n.firstChild;
+      if (!on) { if (img._full) { img._full.src = ''; img._full = null; } return; }
+      const url = img.dataset.full;
+      if (!url || img._full) return;
+      const full = new Image();
+      img._full = full;
+      full.src = url;
+      full.decode().then(() => { if (img._full === full) { img.src = url; delete img.dataset.full; img._full = null; } }, () => {});
+    });
   }
 
   function caption(scene, id, i, animate) {
@@ -680,6 +714,8 @@
   const lastHero = hero.cfg.base.length - 1;
 
   function settleHero() {
+    introDone = true;
+    waiting.splice(0).forEach(([scene, count]) => warm(scene, count));
     ScrollTrigger.create({
       trigger: hero.el, start: 'top top', end: 'bottom bottom',
       onUpdate: ({ progress }) => { hero.progress = progress; hero.showBase(lastHero, progress); },
@@ -694,9 +730,10 @@
 
   function runDay() {
     const loaded = (i) => { const img = hero.nodes[i].firstChild; return img.complete && img.naturalWidth > 0; };
-    const frames = hero.cfg.base.map((_, i) => i).filter((i) => i === 0 || i === lastHero || loaded(i)); // never cut to an empty frame
     const tl = gsap.timeline({ onComplete: settleHero });
-    frames.forEach((i, k) => tl.call(() => hero.showBase(i, 0, k === 0), null, k === 0 ? 0 : 1.5 + (k - 1) * 0.34));
+    hero.cfg.base.forEach((_, i) => tl.call(() => {
+      if (i === 0 || i === lastHero || loaded(i)) hero.showBase(i, 0, i === 0); // never cut to an empty frame
+    }, null, i === 0 ? 0 : 1.5 + (i - 1) * 0.34));
   }
 
   function darkroom() {
@@ -715,13 +752,16 @@
       count.textContent = `${done} / ${imgs.length}`;
       gsap.to(bar, { scaleX: done / imgs.length, duration: 0.4, ease: EASE });
     };
-    const ready = Promise.all(imgs.map((img) =>
+    const each = imgs.map((img) =>
       (img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }))
         .then(() => img.decode?.().catch(() => {}))
         .then(tick)
-    ));
+    );
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    return Promise.all([Promise.race([ready, wait(6000)]), wait(900)]).then(() => new Promise((resolve) => {
+    // Only the first picture is needed to begin; the quick cuts get a short head start, and any that
+    // still aren't in are skipped. Never more than ~3.5s in the dark, even on a slow connection.
+    const enough = each[0].then(() => Promise.race([Promise.all(each), wait(1200)]));
+    return Promise.all([Promise.race([enough, wait(3500)]), wait(700)]).then(() => new Promise((resolve) => {
       gsap.set(hero.develop, { opacity: 1 });
       gsap.set(el, { clipPath: 'inset(0% 0% 0% 0%)' });
       gsap.timeline({ onComplete: () => { el.remove(); lenis?.start(); } })
@@ -743,6 +783,10 @@
   } else {
     darkroom().then(runDay);
   }
+
+  document.querySelectorAll('.body').forEach((body) => ScrollTrigger.create({
+    trigger: body, start: 'top 55%', end: 'bottom 45%', toggleClass: { targets: root, className: 'reading' },
+  }));
 
   /* ── the hour: table colour, light leak, clock, sound bed ─ */
   const chapters = [...document.querySelectorAll('.chapter')];
@@ -1045,7 +1089,15 @@
 
   /* ── credits ───────────────────────────────────────────── */
   const credits = document.querySelector('.credits__list');
-  if (credits) credits.textContent = window.PLATES.map((p) => `${p.title}, ${p.by}, ${p.year} (${p.source})`).join('; ');
+  if (credits) {
+    window.PLATES.forEach((p) => {
+      const li = document.createElement('li');
+      li.textContent = `${p.title}, ${p.by}, ${p.year} (${p.source})`;
+      credits.appendChild(li);
+    });
+    const count = document.querySelector('.credits__count');
+    if (count) count.textContent = window.PLATES.length;
+  }
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 
