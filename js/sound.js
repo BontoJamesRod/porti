@@ -386,7 +386,6 @@ window.PaintingSound = (() => {
   function doorbell() {
     if (!AC) return;
     try { if (sessionStorage.getItem('painting-doorbell') || localStorage.getItem(KEY) === 'off') return; } catch { /* private mode */ }
-    if (!boot()) return;
     let rung = false;
     const go = () => {
       if (rung) return;
@@ -394,17 +393,29 @@ window.PaintingSound = (() => {
       try { sessionStorage.setItem('painting-doorbell', '1'); } catch { /* private mode */ }
       ring();
     };
-    // most browsers hold sound until the first click or key, so ring then if it can't ring now
-    const first = () => { removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true); ctx.resume().then(go, () => {}); };
-    addEventListener('pointerdown', first, true);
-    addEventListener('keydown', first, true);
-    ctx.resume().then(() => { if (ctx.state === 'running') { first(); } }, () => {});
+    // Browsers block (and warn about) sound started before the visitor touches the page, so the audio
+    // context is only created inside a gesture. Phones only count a touch once the finger lifts, so keep
+    // listening until sound really starts. Where the browser says sound is allowed already, ring at once.
+    afterGesture(go);
+    try { if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'allowed' && boot()) ctx.resume().then(go, () => {}); } catch { /* not supported */ }
   }
 
-  /* ── switch ─────────────────────────────────────────────── */
+  // run fn the first time a gesture actually lets audio start
+  const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
+  function afterGesture(fn, skip) {
+    const off = () => GESTURES.forEach((t) => removeEventListener(t, tryStart, true));
+    function tryStart(e) {
+      if (skip && skip(e)) return;
+      if (!boot()) return off();
+      ctx.resume().then(() => { if (ctx.state === 'running') { off(); fn(); } }, () => {});
+    }
+    GESTURES.forEach((t) => addEventListener(t, tryStart, true));
+  }
+
   async function enable() {
     if (!boot()) return false;
     try { await ctx.resume(); } catch { return false; }
+    if (ctx.state !== 'running') return false; // not a gesture the browser accepts (e.g. a finger still down)
     on = true;
     remember(true);
     const t = ctx.currentTime;
@@ -437,6 +448,7 @@ window.PaintingSound = (() => {
     supported: !!AC,
     get on() { return on; },
     remembered,
+    afterGesture,
     enable, disable,
     toggle() { return on ? disable() : enable(); },
     onChange(fn) { listeners.add(fn); },

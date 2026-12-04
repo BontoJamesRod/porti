@@ -8,16 +8,16 @@
 <meta property="og:title" content="Mayon Radar Watch · Case study" />
 <meta property="og:description" content="Satellite radar that sees through the ash. NASA Space Apps 2026 Global Nominee." />
 <meta property="og:image" content="img/hero-wide.webp" />
-<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../../vendor/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="img/hero-wide.webp" as="image" fetchpriority="high" />
 <style>
-@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Newsreader';src:url('fonts/newsreader-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Plex Mono';src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('../../vendor/fonts/newsreader-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('../../vendor/fonts/newsreader-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('../../vendor/fonts/newsreader-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url('../../vendor/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
 
 :root{
-  --bg:#2e343c; --bg-2:#363d46; --ink:#eef0f2; --ink-2:#b8c0c8; --ink-3:#8e98a3;
+  --bg:#2e343c; --bg-2:#363d46; --ink:#eef0f2; --ink-2:#b8c0c8; --ink-3:#a0a9b2;
   --line:rgb(238 240 242 / .12); --accent:#f0a27a;
   --serif:'Newsreader','Iowan Old Style',Georgia,serif;
   --mono:'Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
@@ -158,7 +158,7 @@ dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#ff
 </header>
 
 <section class="hero" aria-labelledby="title">
-  <img class="hero__img" src="img/hero-wide.webp" alt="3D satellite view of Mayon Volcano with orange flagged change near the crater and the blue Mi-isi channel running down the slope." />
+  <img width="2000" height="1125" class="hero__img" src="img/hero-wide.webp" alt="3D satellite view of Mayon Volcano with orange flagged change near the crater and the blue Mi-isi channel running down the slope." />
   <div class="hero__inner">
     <p class="meta" style="color:#d9dee3">Case study · NASA Space Apps Challenge 2026 · Legazpi City</p>
     <h1 id="title">Mayon Radar Watch</h1>
@@ -220,10 +220,10 @@ dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#ff
       <li><span class="meta">Next</span><b>Global Nominee</b><span>Representing Legazpi City and the Bicol Region at NASA Space Apps Global Judging 2026.</span></li>
     </ul>
     <div class="grid4">
-      <figure><img loading="lazy" src="img/award-2nd-runner-up.webp" alt="Award card: 2nd Runner Up, Angkol Claude, Mayon Radar Watch." /></figure>
-      <figure><img loading="lazy" src="img/award-best-local-disaster-insight.webp" alt="Award card: Best Local Disaster Insight, Angkol Claude." /></figure>
-      <figure><img loading="lazy" src="img/award-challenge-winners.webp" alt="List of challenge winners, with Angkol Claude for Dancing with the SARs." /></figure>
-      <figure><img loading="lazy" src="img/award-global-nominee.webp" alt="Award card: Global Nominee, Angkol Claude." /></figure>
+      <figure><img width="1400" height="1750" loading="lazy" src="img/award-2nd-runner-up.webp" alt="Award card: 2nd Runner Up, Angkol Claude, Mayon Radar Watch." /></figure>
+      <figure><img width="1400" height="1750" loading="lazy" src="img/award-best-local-disaster-insight.webp" alt="Award card: Best Local Disaster Insight, Angkol Claude." /></figure>
+      <figure><img width="512" height="640" loading="lazy" src="img/award-challenge-winners.webp" alt="List of challenge winners, with Angkol Claude for Dancing with the SARs." /></figure>
+      <figure><img width="1400" height="1750" loading="lazy" src="img/award-global-nominee.webp" alt="Award card: Global Nominee, Angkol Claude." /></figure>
     </div>
     <p class="mono" style="color:var(--ink-3);margin-top:10px">Award graphics by NASA Space Apps – Legazpi City.</p>
   </div>
@@ -258,8 +258,8 @@ dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#ff
       <p><b>I locked the rule before seeing the answer.</b> I chose the thresholds by comparing quiet pairs with pairs spanning Mayon’s 14 July pyroclastic flow, then fixed them on 1 November. The pipeline refused anything acquired after a blind cutoff, so the eruption data could not bend the rule.</p>
     </div>
     <div class="grid2">
-      <figure><img loading="lazy" src="img/chart-threshold.webp" alt="Line chart of flagged land against brightness threshold; July flow pairs stay above quiet pairs." /><figcaption><b>Choosing 3 dB.</b> Pairs spanning the July flow (orange) stay above quiet pairs (grey).</figcaption></figure>
-      <figure><img loading="lazy" src="img/chart-false-alarms.webp" alt="Bar chart of where early detections fell, mostly cropland." /><figcaption><b>Where false alarms come from.</b> Under early thresholds most detections fell on cropland, so checks were limited to 10 km of the summit and confirmed channels.</figcaption></figure>
+      <figure><img width="880" height="495" loading="lazy" src="img/chart-threshold.webp" alt="Line chart of flagged land against brightness threshold; July flow pairs stay above quiet pairs." /><figcaption><b>Choosing 3 dB.</b> Pairs spanning the July flow (orange) stay above quiet pairs (grey).</figcaption></figure>
+      <figure><img width="1170" height="598" loading="lazy" src="img/chart-false-alarms.webp" alt="Bar chart of where early detections fell, mostly cropland." /><figcaption><b>Where false alarms come from.</b> Under early thresholds most detections fell on cropland, so checks were limited to 10 km of the summit and confirmed channels.</figcaption></figure>
     </div>
     <div class="body">
       <p><b>Wet ground isn’t new material.</b> The 8–20 October pair flagged 4.07 km² under the early rule, almost all from coherence loss alone after rain. Making brightness lead dropped it to 0.75 km².</p>
@@ -267,8 +267,8 @@ dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#ff
       <p><b>I said the limits out loud.</b> The first eruption pairs flag 0.79 and 0.88 km² from brightness alone, not yet clearly above quiet passes (0.75–1.65 km²). The site says so, and every screen reads “Not an official warning · Follow PHIVOLCS”.</p>
     </div>
     <div class="grid2">
-      <figure><img loading="lazy" src="img/chart-wet-ground.webp" alt="Scatter map of which signal flagged each cell in October, mostly coherence-only." /><figcaption><b>8–20 October, by signal.</b> Blue is coherence-only, the wet-ground pattern.</figcaption></figure>
-      <figure><img loading="lazy" src="img/panama-map.webp" alt="Live map of the Panama test site with flagged landslide area near Mariato." /><figcaption><b>Panama test site.</b> Same rule, no tuning, flags the landslide area near Mariato.</figcaption></figure>
+      <figure><img width="962" height="1014" loading="lazy" src="img/chart-wet-ground.webp" alt="Scatter map of which signal flagged each cell in October, mostly coherence-only." /><figcaption><b>8–20 October, by signal.</b> Blue is coherence-only, the wet-ground pattern.</figcaption></figure>
+      <figure><img width="1400" height="875" loading="lazy" src="img/panama-map.webp" alt="Live map of the Panama test site with flagged landslide area near Mariato." /><figcaption><b>Panama test site.</b> Same rule, no tuning, flags the landslide area near Mariato.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -277,18 +277,18 @@ dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#ff
 <section class="section" aria-labelledby="s4">
   <div class="wrap">
     <div class="head"><span class="no">04 · The product</span><h2 id="s4">A map, a 3D view and a report for every town</h2></div>
-    <figure><img loading="lazy" src="img/map-satellite.webp" alt="The 2D map in satellite mode with the channel timeline panel." /><figcaption><b>The 2D map.</b> Step through every pass since June; orange marks flagged change, blue lines are the four confirmed channels, the ring is the 6 km Permanent Danger Zone.</figcaption></figure>
+    <figure><img width="1400" height="875" loading="lazy" src="img/map-satellite.webp" alt="The 2D map in satellite mode with the channel timeline panel." /><figcaption><b>The 2D map.</b> Step through every pass since June; orange marks flagged change, blue lines are the four confirmed channels, the ring is the 6 km Permanent Danger Zone.</figcaption></figure>
     <div class="grid2">
-      <figure><img loading="lazy" src="img/channel-timeline.webp" alt="Channel timeline listing change per channel." /><figcaption><b>Channel timeline.</b> Change per channel, in km² and basketball courts.</figcaption></figure>
-      <figure><img loading="lazy" src="img/before-after.webp" alt="Before and after radar slider." /><figcaption><b>Before/after slider.</b> Swipe between the two radar images.</figcaption></figure>
+      <figure><img width="1400" height="875" loading="lazy" src="img/channel-timeline.webp" alt="Channel timeline listing change per channel." /><figcaption><b>Channel timeline.</b> Change per channel, in km² and basketball courts.</figcaption></figure>
+      <figure><img width="1400" height="875" loading="lazy" src="img/before-after.webp" alt="Before and after radar slider." /><figcaption><b>Before/after slider.</b> Swipe between the two radar images.</figcaption></figure>
     </div>
     <div class="grid2">
-      <figure><img loading="lazy" src="img/3d-zoom-summit.webp" alt="3D close-up of flagged spots near the crater." /><figcaption><b>3D, summit.</b> Flagged change near the crater on Copernicus terrain.</figcaption></figure>
-      <figure><img loading="lazy" src="img/3d-zoom-misi-relief.webp" alt="3D relief close-up along the Mi-isi gully." /><figcaption><b>3D, Mi-isi gully.</b> Relief mode, following the channel down toward Daraga.</figcaption></figure>
+      <figure><img width="1400" height="875" loading="lazy" src="img/3d-zoom-summit.webp" alt="3D close-up of flagged spots near the crater." /><figcaption><b>3D, summit.</b> Flagged change near the crater on Copernicus terrain.</figcaption></figure>
+      <figure><img width="1400" height="875" loading="lazy" src="img/3d-zoom-misi-relief.webp" alt="3D relief close-up along the Mi-isi gully." /><figcaption><b>3D, Mi-isi gully.</b> Relief mode, following the channel down toward Daraga.</figcaption></figure>
     </div>
-    <figure><img loading="lazy" src="img/phones.webp" alt="Five phones showing the map, channel view, 3D view, a town report and Panama." /><figcaption><b>On a phone.</b> Built mobile-first; no app to install.</figcaption></figure>
+    <figure><img width="1400" height="788" loading="lazy" src="img/phones.webp" alt="Five phones showing the map, channel view, 3D view, a town report and Panama." /><figcaption><b>On a phone.</b> Built mobile-first; no app to install.</figcaption></figure>
     <div class="body"><p><b>Town reports.</b> For disaster offices and researchers I designed a formal A4 report for each of 12 cities and municipalities near Mayon: abstract, method, findings and references, with GeoJSON and CSV downloads for GIS. They are written by code from fixed templates, not by AI, so the same data always gives the same words.</p></div>
-    <figure><img loading="lazy" src="img/town-reports.webp" alt="Collage of printed town report pages." /><figcaption><b>Town reports.</b> Black and white, printable, one per town. <a href="files/town-report-daraga-sample.pdf">Sample PDF (Daraga)</a>.</figcaption></figure>
+    <figure><img width="1400" height="723" loading="lazy" src="img/town-reports.webp" alt="Collage of printed town report pages." /><figcaption><b>Town reports.</b> Black and white, printable, one per town. <a href="files/town-report-daraga-sample.pdf">Sample PDF (Daraga)</a>.</figcaption></figure>
   </div>
 </section>
 
@@ -300,19 +300,19 @@ dialog button{position:fixed;top:14px;right:18px;font:13px var(--mono);color:#ff
       <p>I studied the rubric (impact, creativity, validity, relevance, presentation, 20% each) and wrote the NASA project page around it, filled in the local form and prepped answers for judges. Then came a seven-slide pitch deck, the demo video and the public launch.</p>
     </div>
     <div class="reel" aria-label="Pitch deck slides" tabindex="0">
-      <figure><img loading="lazy" src="img/deck-1.webp" alt="Pitch deck slide 1, title." /><figcaption>Slide 1 · Title</figcaption></figure>
-      <figure><img loading="lazy" src="img/deck-2.webp" alt="Pitch deck slide 2." /><figcaption>Slide 2 · The problem</figcaption></figure>
-      <figure><img loading="lazy" src="img/deck-3.webp" alt="Pitch deck slide 3." /><figcaption>Slide 3 · Our solution</figcaption></figure>
-      <figure><img loading="lazy" src="img/deck-4.webp" alt="Pitch deck slide 4." /><figcaption>Slide 4 · How it works</figcaption></figure>
-      <figure><img loading="lazy" src="img/deck-5.webp" alt="Pitch deck slide 5." /><figcaption>Slide 5 · Data we used</figcaption></figure>
-      <figure><img loading="lazy" src="img/deck-6.webp" alt="Pitch deck slide 6, validation." /><figcaption>Slide 6 · Validation</figcaption></figure>
-      <figure><img loading="lazy" src="img/deck-7.webp" alt="Pitch deck slide 7." /><figcaption>Slide 7 · Impact and next steps</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-1.webp" alt="Pitch deck slide 1, title." /><figcaption>Slide 1 · Title</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-2.webp" alt="Pitch deck slide 2." /><figcaption>Slide 2 · The problem</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-3.webp" alt="Pitch deck slide 3." /><figcaption>Slide 3 · Our solution</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-4.webp" alt="Pitch deck slide 4." /><figcaption>Slide 4 · How it works</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-5.webp" alt="Pitch deck slide 5." /><figcaption>Slide 5 · Data we used</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-6.webp" alt="Pitch deck slide 6, validation." /><figcaption>Slide 6 · Validation</figcaption></figure>
+      <figure><img width="1400" height="788" loading="lazy" src="img/deck-7.webp" alt="Pitch deck slide 7." /><figcaption>Slide 7 · Impact and next steps</figcaption></figure>
     </div>
     <p class="mono" style="color:var(--ink-3);margin:-4px 0 20px">Scroll sideways for all seven slides.</p>
     <div class="grid3">
-      <figure><img loading="lazy" src="img/launch-poster.webp" alt="Launch poster: Mayon Radar Watch over a 3D render of the summit." /><figcaption><b>Launch poster.</b> 4:5, from a clean 3D render.</figcaption></figure>
-      <figure><img loading="lazy" src="img/phone-hero.webp" alt="Phone mockup showing the satellite map." /><figcaption><b>Phone mockup.</b> Thin bezel, after six rounds of feedback.</figcaption></figure>
-      <figure><img loading="lazy" src="img/facebook-launch.webp" alt="Screenshot of the Facebook launch post." /><figcaption><b>The launch post.</b> “Groudon used Eruption! It’s super effective!”</figcaption></figure>
+      <figure><img width="1400" height="1750" loading="lazy" src="img/launch-poster.webp" alt="Launch poster: Mayon Radar Watch over a 3D render of the summit." /><figcaption><b>Launch poster.</b> 4:5, from a clean 3D render.</figcaption></figure>
+      <figure><img width="1080" height="1350" loading="lazy" src="img/phone-hero.webp" alt="Phone mockup showing the satellite map." /><figcaption><b>Phone mockup.</b> Thin bezel, after six rounds of feedback.</figcaption></figure>
+      <figure><img width="522" height="647" loading="lazy" src="img/facebook-launch.webp" alt="Screenshot of the Facebook launch post." /><figcaption><b>The launch post.</b> “Groudon used Eruption! It’s super effective!”</figcaption></figure>
     </div>
   </div>
 </section>

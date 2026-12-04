@@ -18,6 +18,7 @@ const files = {
   'lenis/dist/lenis.css': 'lenis.css',
   '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2': 'fonts/newsreader-latin-400-normal.woff2',
   '@fontsource/newsreader/files/newsreader-latin-500-normal.woff2': 'fonts/newsreader-latin-500-normal.woff2',
+  '@fontsource/newsreader/files/newsreader-latin-400-italic.woff2': 'fonts/newsreader-latin-400-italic.woff2', // case studies
   '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2': 'fonts/ibm-plex-mono-latin-400-normal.woff2',
 };
 for (const [from, to] of Object.entries(files)) {

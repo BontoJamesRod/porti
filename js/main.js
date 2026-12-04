@@ -12,10 +12,15 @@
   'use strict';
 
   const root = document.documentElement;
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Full or calm motion was decided in <head> before anything painted (see index.html). Calm means the
+  // computer asks for less motion (Windows "Animation effects" off, "Adjust for best performance",
+  // Remote Desktop, iOS Reduce Motion) and the visitor hasn't chosen otherwise; the Motion switch changes it.
+  const reduceMotion = root.classList.contains('calm');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const S = window.PaintingSound;
-  if (!reduceMotion) root.classList.add('js-motion');
+  // weak computers: lighter effects (forced with ?lite in the address, for testing)
+  let lite = /[?&]lite\b/.test(location.search);
+  if (lite) root.classList.add('lite');
 
   gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin, ScrambleTextPlugin, CustomEase);
   CustomEase.create('paint', '0.22, 1, 0.36, 1'); // the one easing curve, same as --ease in CSS
@@ -361,18 +366,18 @@
     const sign = L.i % 2 ? 1 : -1;
     const cut = !L.isPrint;
     let enter = L.enter;
-    if (!scene.isHero) enter = reduceMotion ? 1 : ease3(clamp((p - L.enterAt) / 0.14));
+    if (!scene.isHero) enter = ease3(clamp((p - L.enterAt) / 0.14)); // calm mode uses this as a plain fade
     L.entered = enter;
     const since = reduceMotion ? 0 : Math.max(0, p - L.enterAt);
     let x = 0, y = 0, r = spec.r, s = 1;
-    // dealt in from below with a spin
-    y += (1 - enter) * vh * 0.8;
-    r += (1 - enter) * 18 * sign;
-    // nearer layers slide past faster
-    y -= since * spec.d * vh * 0.2;
-    if (spec.rise) y -= p * vh * 0.12;
-    if (cut) r += p * spec.d * 14 * sign;
     if (!reduceMotion) {
+      // dealt in from below with a spin
+      y += (1 - enter) * vh * 0.8;
+      r += (1 - enter) * 18 * sign;
+      // nearer layers slide past faster
+      y -= since * spec.d * vh * 0.2;
+      if (spec.rise) y -= p * vh * 0.12;
+      if (cut) r += p * spec.d * 14 * sign;
       // paper breathing in a draught; cut-outs float like leaves on water
       const a = cut ? 1 : 0.35;
       x += Math.cos(time * 0.5 + L.ph) * 6 * a * spec.d;
@@ -479,7 +484,7 @@
       setHint('Open or drag');
     });
     n.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch' || reduceMotion) return;
+      if (e.pointerType === 'touch' || reduceMotion || lite) return;
       const r = n.getBoundingClientRect();
       const u = clamp((e.clientX - r.left) / r.width), v = clamp((e.clientY - r.top) / r.height);
       L.tiltT.x = (0.5 - v) * 12;
@@ -562,29 +567,31 @@
         gsap.delayedCall(0.5, () => S.chime(2));
         const inset = (t, rr, b, l, rad) => `inset(${t}px ${rr}px ${b}px ${l}px round ${rad}px)`;
         gsap.fromTo(scene.dim, { opacity: 0 }, { opacity: 0.6, duration: 0.55, ease: 'power2.in' });
-        gsap.fromTo(div,
-          { clipPath: inset(r.top - stageR.top, stageR.right - r.right, stageR.bottom - r.bottom, r.left - stageR.left, 4) },
-          {
-            clipPath: inset(0, 0, 0, 0, 0), duration: reduceMotion ? 0 : 1.0, ease: 'power3.inOut',
-            onComplete: () => {
-              if (old) old.node.remove();
-              div.style.clipPath = '';
-              gsap.set(scene.dim, { opacity: 0 });
-              // the print now holds the scene you just left, and falls back onto the table
-              const fp = PLATES[fromId];
-              L.id = fromId;
-              L.img.srcset = printSrcset(fromId);
-              L.img.src = printUrl(fromId);
-              L.img.width = fp.print[0]; L.img.height = fp.print[1];
-              L.node.setAttribute('aria-label', `Open ${fp.title}, ${fp.by}, ${fp.year}`);
-              L.lift = 0;
-              L.ghost = false;
-              if (!reduceMotion) { L.cur.s = 1.35; L.cur.r += 24 * sign; L.cur.y -= 90; }
-              gsap.delayedCall(0.3, () => S.tap(0.8));
-              scene.opening = false;
-              if (scene.pendingClose) { scene.pendingClose = false; closeMemory(scene); }
-            },
-          });
+        const landed = () => {
+          if (old) old.node.remove();
+          div.style.clipPath = '';
+          gsap.set(scene.dim, { opacity: 0 });
+          // the print now holds the scene you just left, and falls back onto the table
+          const fp = PLATES[fromId];
+          L.id = fromId;
+          L.img.srcset = printSrcset(fromId);
+          L.img.src = printUrl(fromId);
+          L.img.width = fp.print[0]; L.img.height = fp.print[1];
+          L.node.setAttribute('aria-label', `Open ${fp.title}, ${fp.by}, ${fp.year}`);
+          L.lift = 0;
+          L.ghost = false;
+          if (!reduceMotion) { L.cur.s = 1.35; L.cur.r += 24 * sign; L.cur.y -= 90; }
+          gsap.delayedCall(0.3, () => S.tap(0.8));
+          scene.opening = false;
+          if (scene.pendingClose) { scene.pendingClose = false; closeMemory(scene); }
+        };
+        if (reduceMotion) {
+          gsap.fromTo(div, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out', onComplete: landed });
+        } else {
+          gsap.fromTo(div,
+            { clipPath: inset(r.top - stageR.top, stageR.right - r.right, stageR.bottom - r.bottom, r.left - stageR.left, 4) },
+            { clipPath: inset(0, 0, 0, 0, 0), duration: 1.0, ease: 'power3.inOut', onComplete: landed });
+        }
       });
   }
 
@@ -592,7 +599,7 @@
     const o = scene.override;
     if (!o) return;
     scene.override = null;
-    gsap.to(o.node, { opacity: 0, duration: reduceMotion ? 0 : 0.4, onComplete: () => o.node.remove() });
+    gsap.to(o.node, { opacity: 0, duration: reduceMotion ? 0.6 : 0.4, onComplete: () => o.node.remove() });
   }
 
   /* ── cursor hint ───────────────────────────────────────── */
@@ -621,7 +628,7 @@
     const split = SplitText.create(el, { type: 'words', aria: 'none' });
     gsap.set(el, { opacity: 1 });
     gsap.from(split.words, {
-      opacity: 0, filter: 'blur(10px)', y: 14, duration: 1.1, ease: EASE, stagger: 0.06, delay,
+      opacity: 0, filter: lite ? 'none' : 'blur(10px)', y: 14, duration: 1.1, ease: EASE, stagger: 0.06, delay,
       onComplete: () => gsap.set(split.words, { clearProps: 'filter,transform' }),
     });
   }
@@ -678,7 +685,7 @@
       onUpdate: ({ progress }) => { hero.progress = progress; hero.showBase(lastHero, progress); },
     });
     hero.layers.forEach((L, i) => gsap.to(L, {
-      enter: 1, duration: reduceMotion ? 0 : 1.2, ease: EASE, delay: reduceMotion ? 0 : 0.1 + i * 0.13,
+      enter: 1, duration: reduceMotion ? 0.8 : 1.2, ease: EASE, delay: reduceMotion ? i * 0.08 : 0.1 + i * 0.13,
       onStart: () => { if (L.isPrint) S.rustle(0.5); },
     }));
     revealWords(hero.el.querySelector('[data-reveal="words"]'), 0.1);
@@ -726,7 +733,11 @@
     }));
   }
 
-  if (reduceMotion) {
+  // set when the Motion switch reloads the page: come back to the same spot, without the intro again
+  const resumeY = (() => {
+    try { const v = sessionStorage.getItem('painting-resume'); sessionStorage.removeItem('painting-resume'); return v === null ? null : +v; } catch { return null; }
+  })();
+  if (reduceMotion || resumeY !== null) {
     hero.showBase(lastHero, 0, true);
     settleHero();
   } else {
@@ -793,7 +804,7 @@
   let lastGrain = 0;
   function grainStep() {
     const now = performance.now();
-    if (reduceMotion || Math.abs(scrollDelta) < 0.5 || now - lastGrain < 80) return;
+    if (reduceMotion || lite || Math.abs(scrollDelta) < 0.5 || now - lastGrain < 80) return;
     lastGrain = now;
     grain.style.transform = `translate3d(${(Math.random() * 64) | 0}px, ${(Math.random() * 64) | 0}px, 0)`;
     grain.style.opacity = (0.09 + Math.min(0.05, Math.abs(scrollVel) / 60000)).toFixed(3);
@@ -803,7 +814,8 @@
   const motes = document.querySelector('.motes');
   let drawMotes = () => {};
   let sizeMotes = () => {};
-  if (motes && !reduceMotion) {
+  const clearMotes = () => { if (motes) { motes.getContext('2d').clearRect(0, 0, motes.width, motes.height); motes.style.display = 'none'; } };
+  if (motes && !reduceMotion && !lite) {
     const ctx = motes.getContext('2d');
     const dpr = 0.6; // soft glows: drawn small and stretched, about a third of the pixels to fill each frame
     const sprites = {};
@@ -888,9 +900,24 @@
   }
 
   /* ── one loop for everything that moves every frame ────── */
+  // If frames stay slow for a few seconds (an old or busy PC, no graphics acceleration), drop the
+  // costliest effects once — motes, moving grain, tilt, blurred text — rather than stutter all the way down.
+  let slowMs = 0;
+  const watchFrom = performance.now() + 5000; // ignore the intro, when pictures are still decoding
+  function goLite() {
+    lite = true;
+    root.classList.add('lite');
+    drawMotes = () => {};
+    clearMotes();
+    console.info('[painting] this computer is drawing slowly, so the lighter effects are on');
+  }
   gsap.ticker.add((t, deltaMs) => {
     const dt = Math.min(deltaMs || 16, 64) / 1000;
     time = t;
+    if (!lite && !reduceMotion && deltaMs < 250 && !document.hidden && performance.now() > watchFrom) {
+      slowMs = deltaMs > 45 ? slowMs + deltaMs : Math.max(0, slowMs - deltaMs * 2); // under ~22 fps counts as slow
+      if (slowMs > 3000) goLite();
+    }
     const kp = damp(0.08, dt);
     pointer.sx += (pointer.nx - pointer.sx) * kp;
     pointer.sy += (pointer.ny - pointer.sy) * kp;
@@ -959,6 +986,44 @@
   }
   document.querySelectorAll('.socials a, .again').forEach((a) => a.addEventListener('pointerenter', () => S.tick()));
 
+  /* ── motion switch: full or calm ───────────────────────────
+     Many PCs ask websites for less motion without their owner knowing. Calm mode respects that;
+     the switch (and a one-time note on those PCs) lets anyone bring the full day back.          */
+  const MOTION_KEY = 'painting-motion';
+  function setMotion(mode) {
+    let saved = false;
+    try { localStorage.setItem(MOTION_KEY, mode); sessionStorage.setItem('painting-resume', String(Math.round(scrollY))); saved = true; } catch { /* private mode */ }
+    if ((mode === 'calm') === reduceMotion) return; // already in that mode
+    const go = () => {
+      if (saved) location.reload();
+      else { const u = new URL(location.href); u.searchParams.set('motion', mode); location.replace(u); } // no storage: carry it in the address
+    };
+    gsap.to(document.body, { opacity: 0, duration: 0.25, ease: 'power1.in', onComplete: go });
+  }
+  const motionBtn = document.querySelector('.motion');
+  if (motionBtn) {
+    motionBtn.hidden = false;
+    motionBtn.setAttribute('aria-pressed', String(!reduceMotion));
+    motionBtn.querySelector('.motion__label').textContent = reduceMotion ? 'Calm motion' : 'Full motion';
+    motionBtn.title = reduceMotion ? 'Turn on full motion' : 'Switch to calm motion';
+    motionBtn.addEventListener('click', () => { S.tick(); setMotion(reduceMotion ? 'full' : 'calm'); });
+  }
+  if (root.dataset.motionSource === 'os') {
+    const note = document.createElement('aside');
+    note.className = 'motion-note';
+    note.setAttribute('aria-label', 'Motion');
+    note.innerHTML = '<p>Your computer is set to reduce motion, so the painting moves gently.</p>'
+      + '<div class="motion-note__actions"><button type="button" data-mode="full">Turn on full motion</button><button type="button" data-mode="calm">Keep it calm</button></div>';
+    document.body.appendChild(note);
+    note.addEventListener('click', (e) => {
+      const mode = e.target.closest('[data-mode]')?.dataset.mode;
+      if (!mode) return;
+      if (mode === 'calm') { setMotion('calm'); gsap.to(note, { autoAlpha: 0, duration: 0.3, onComplete: () => note.remove() }); }
+      else setMotion('full');
+    });
+    gsap.fromTo(note, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, delay: 1.2 });
+  }
+
   /* ── sound switch ──────────────────────────────────────── */
   const soundBtn = document.querySelector('.sound');
   S.doorbell(); // the shop bell as you walk in
@@ -974,16 +1039,8 @@
       S.toggle();
     });
     // browsers only allow sound after a gesture: if it was on last visit, it comes back on the first one
-    if (S.remembered()) {
-      const wake = (e) => {
-        if (soundBtn.contains(e.target) || (e.key && e.key.toLowerCase() === 'm')) return; // those toggle on their own
-        off();
-        S.enable();
-      };
-      const off = () => { removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); };
-      addEventListener('pointerdown', wake, true);
-      addEventListener('keydown', wake, true);
-    }
+    // (the sound switch and "m" toggle on their own, so they don't count)
+    if (S.remembered()) S.afterGesture(() => { if (!S.on) S.enable(); }, (e) => soundBtn.contains(e.target) || (e.key && e.key.toLowerCase() === 'm'));
   }
 
   /* ── credits ───────────────────────────────────────────── */
@@ -1003,6 +1060,12 @@
   measure();
   tickClock(scrollY);
   ScrollTrigger.addEventListener('refresh', () => { measure(); tickClock(scrollY); });
+  if (resumeY) {
+    requestAnimationFrame(() => {
+      if (lenis) lenis.scrollTo(resumeY, { immediate: true, force: true }); else window.scrollTo(0, resumeY);
+      ScrollTrigger.update();
+    });
+  }
   let lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
     // ignore the phone's URL bar sliding in and out
@@ -1013,4 +1076,6 @@
       wh = innerHeight; sizeMotes();
     }
   });
+
+  window.__paintingReady = true; // the safety net in <head> stands down
 })();

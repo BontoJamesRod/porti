@@ -16,6 +16,24 @@
   <link rel="preload" href="assets/plates/dawn-wave.webp" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="vendor/lenis.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    /* Decide full or calm motion before anything paints. Calm when the computer asks for less motion
+       (Windows "Animation effects" off, "Adjust for best performance", Remote Desktop, iOS Reduce Motion)
+       and the visitor hasn't chosen otherwise with the Motion switch. Then a safety net: if the page
+       script never starts (blocked, failed to load, crashed), show every word and picture anyway. */
+    (function () {
+      var d = document.documentElement, pref = null, os = false;
+      var q = /[?&]motion=(full|calm)/.exec(location.search);
+      try { pref = q ? q[1] : localStorage.getItem('painting-motion'); } catch (e) { pref = q && q[1]; }
+      try { os = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      var calm = pref ? pref === 'calm' : os;
+      d.className += calm ? ' calm' : ' js-motion';
+      d.setAttribute('data-motion-source', pref ? 'chosen' : os ? 'os' : 'default');
+      addEventListener('load', function () {
+        if (!window.__paintingReady) { d.className = d.className.replace('js-motion', '') + ' fallback'; }
+      });
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -29,6 +47,10 @@
       <a href="#contact" data-scroll-to data-nav="contact">Contact</a>
     </nav>
     <div class="topbar__end">
+      <button class="motion" type="button" aria-pressed="true" hidden>
+        <svg class="motion__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 9c2-4 4-4 6 0s4 4 6 0" /><path d="M1 5c2-4 4-4 6 0s4 4 6 0" opacity=".45" /></svg>
+        <span class="motion__label">Full motion</span>
+      </button>
       <button class="sound" type="button" aria-pressed="false" hidden>
         <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="sound__label">Sound off</span>

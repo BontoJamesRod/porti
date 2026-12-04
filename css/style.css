@@ -87,6 +87,16 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
   transition: color .16s var(--ease);
 }
 .sound:hover { color: #f4efe6; }
+/* motion switch: two waves for full motion, one for calm */
+.motion {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px;
+  border: 0; background: none; cursor: pointer; border-radius: 8px;
+  font: 400 13px/16px var(--mono); color: rgb(244 239 230 / .8);
+  transition: color .16s var(--ease);
+}
+.motion:hover { color: #f4efe6; }
+.motion__icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.motion[aria-pressed="false"] .motion__icon path:last-child { display: none; }
 .sound__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
 .sound__bars i { width: 2px; height: 100%; background: currentColor; border-radius: 1px; transform-origin: 50% 100%; transform: scaleY(.25); transition: transform .3s var(--ease); }
 .sound[aria-pressed="true"] .sound__bars i { animation: bars .9s ease-in-out infinite alternate; }
@@ -98,8 +108,8 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 @media (max-width: 720px) {
   .topbar { grid-template-columns: 1fr auto; }
   .topbar__end { gap: 12px; }
-  .sound__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .sound { width: 32px; justify-content: center; }
+  .sound__label, .motion__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sound, .motion { width: 32px; justify-content: center; }
   .nav {
     position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
     gap: 20px; padding: 12px 20px; border-radius: 999px;
@@ -169,7 +179,11 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
   position: absolute; inset: auto 0 0; z-index: 3;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
   padding: 160px var(--gutter) 48px;
-  background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 38%, transparent 100%);
+  background: linear-gradient(to top, var(--bg) 0%, var(--bg) 16%, transparent 100%);
+}
+/* browsers from before 2023 drop a whole declaration they can't mix, so the softer shadow is opt-in */
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .reel__third { background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 38%, transparent 100%); }
 }
 .reel__words { max-width: 760px; }
 .reel__time { font: 400 13px/16px var(--mono); color: var(--ink-2); margin-bottom: 12px; min-height: 16px; }
@@ -354,7 +368,40 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
 .js-motion [data-reveal] { opacity: 0; }
 .js-motion [data-rows] { --rule: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
-  .motes, .leak, .hint { display: none; }
+/* ── calm motion: the computer asked for less motion, or the visitor chose it.
+   Nothing flies, drifts, flashes or loops; things fade instead ── */
+.calm *, .calm *::before, .calm *::after { animation: none !important; }
+.calm .motes, .calm .leak, .calm .hint { display: none; }
+.calm .plate { opacity: 0; transition: opacity .6s ease, visibility 0s linear .6s; }      /* pictures cross-fade */
+.calm .plate.is-on { opacity: 1; transition: opacity .6s ease, visibility 0s; }
+.calm .layer { transition: opacity .6s ease; }
+
+/* the note shown once on computers that ask for less motion */
+.motion-note {
+  position: fixed; right: var(--gutter); top: calc(env(safe-area-inset-top) + 64px); z-index: 45; max-width: 360px; /* hangs under the Motion switch, clear of the intro text */
+  padding: 16px; border-radius: 12px;
+  background: rgb(18 16 14 / .92); color: #f4efe6; box-shadow: 0 16px 40px rgb(0 0 0 / .35);
+  font-size: 15px; line-height: 22px;
+  opacity: 0; visibility: hidden;
 }
+.motion-note__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.motion-note button {
+  height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgb(244 239 230 / .3); background: none; color: #f4efe6;
+  font: 400 13px/16px var(--mono);
+}
+.motion-note button[data-mode="full"] { background: #f4efe6; color: #1a1612; border-color: transparent; }
+@media (max-width: 720px) {
+  .motion-note { left: 16px; right: 16px; max-width: none; }
+}
+
+/* ── lighter effects for computers that draw slowly (set by js/main.js, or ?lite) ── */
+.lite .motes { display: none; }
+.lite .cut { filter: none; }
+.lite .print { box-shadow: 0 12px 28px -14px rgb(0 0 0 / .6); }
+.lite .print::after { display: none; }
+
+/* ── safety net: the page script never started, so nothing waits for it ── */
+.fallback [data-reveal], .fallback [data-rows] > * { opacity: 1 !important; transform: none !important; }
+.fallback [data-rows] { --rule: 1 !important; }
+.fallback .darkroom, .fallback .reel__layers, .fallback .motes { display: none !important; }

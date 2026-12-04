@@ -11,6 +11,7 @@ Each section is a stack of pictures on pictures. A photographed plate sits at th
 - **Drag a print** and it swings with your hand, shoves the others aside, and can be thrown. It always stays on the table.
 - **Click a print** (or focus it and press Enter) and it opens into the scene. The scene you left drops back onto the table as the print.
 - **Sound** is off until you turn it on in the top bar, or press `m`. Every sound is synthesised in the browser, so there are no audio files: paper rustles, a shutter on each cut, a whoosh and chime when a print opens, a clock bell when the hour turns, and a quiet bed for each time of day (birds at dawn, breeze in the afternoon, wind at dusk, crickets at night). The choice is remembered for the next visit.
+- **Motion** has two modes, switched in the top bar and remembered: full, and calm (pictures cross-fade, prints fade in, nothing flies, flashes or drifts).
 
 ## Run it
 
@@ -45,9 +46,18 @@ Then open http://localhost:5173. It is a static site with no build step, so any 
 
 To refresh the libraries in `vendor/`, run `npm install` and then `npm run vendor`.
 
+## Motion on other computers
+
+Many PCs tell websites to reduce motion without their owner knowing: Windows with "Animation effects" off (Settings → Accessibility → Visual effects) or "Adjust for best performance", Remote Desktop sessions, iPhones with Reduce Motion. On those, the site opens in **calm** mode instead of freezing: pictures cross-fade, prints fade in, and nothing flies, flashes, drifts or loops. A one-time note offers **Turn on full motion**, and the Motion switch in the top bar changes it any time. The choice is saved and the page reloads at the same spot without replaying the intro.
+
+Two more safety measures:
+
+- **Slow computers.** If frames stay under about 22 per second for a few seconds, the site drops its costliest effects once (motes, moving grain, print tilt, blurred text reveals) instead of stuttering. Add `?lite` to the address to see that mode.
+- **Safety net.** If the page script is blocked or fails, every word and picture still shows.
+
 ## Accessibility
 
-With reduced motion turned on there is no intro, no smooth scrolling, no cursor movement, no motes, light leaks or text reveals, and prints sit still. The hour still changes with scroll. Prints are buttons, so they open with the keyboard too, and only prints on screen are in the tab order. Text that animates in is never hidden from screen readers, and muted text meets 4.5:1 contrast at every hour.
+Calm mode is what people who get motion sick rely on, so it is the default wherever the computer asks for it. Prints are buttons, so they open with the keyboard too, and only prints on screen are in the tab order. Text that animates in is never hidden from screen readers, and muted text meets 4.5:1 contrast at every hour, on the case studies and the recruiter page too.
 
 ## Placeholders to replace
 

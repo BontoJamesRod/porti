@@ -7,13 +7,13 @@
 <meta name="description" content="James Rod Bonto: full-stack developer and Computer Engineering student. Projects, experience, skills, résumé and contact on one page." />
 <style>
 :root{
-  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b; --line:#e5e5ea;
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#6e6e72; --line:#e5e5ea;
   --blue:#0066cc; --blue-btn:#0071e3; --soft:#e8e8ed;
   --shadow:0 1px 2px rgb(0 0 0 / .04), 0 4px 16px rgb(0 0 0 / .05);
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --ink-2:#a1a1a6; --ink-3:#8e8e93; --line:#2c2c2e; --blue:#2997ff; --soft:#2c2c2e; --shadow:none; }
+  :root{ --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --ink-2:#a1a1a6; --ink-3:#949499; --line:#2c2c2e; --blue:#2997ff; --soft:#2c2c2e; --shadow:none; }
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -77,6 +77,7 @@ h1{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
 
 .contact{padding:18px}
 .contact p{color:var(--ink-2);font-size:14px}
+.contact p a{text-decoration:underline;text-underline-offset:3px} /* a link inside a sentence needs more than colour */
 .contact .actions{margin-top:12px}
 .foot{color:var(--ink-3);font-size:12px;text-align:center;margin-top:28px}
 .foot a{color:var(--ink-2)}
