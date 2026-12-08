@@ -313,6 +313,33 @@
       "by": "Laundry Service team",
       "year": "2026",
       "source": "team photo, TESDA Programming (Java) NC III"
+    },
+    {
+      "id": "noon-wavewhy",
+      "phase": "noon",
+      "file": "noon-wavewhy.jpg",
+      "title": "WaveWhy, finding a planted bug",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "screenshot of my own project"
+    },
+    {
+      "id": "noon-driftlight",
+      "phase": "noon",
+      "file": "noon-driftlight.jpg",
+      "title": "Driftlight, gameplay",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "screenshot of my own project"
+    },
+    {
+      "id": "noon-saamingbahay",
+      "phase": "noon",
+      "file": "noon-saamingbahay.jpg",
+      "title": "Sa Aming Bahay, key art",
+      "by": "James Rod Bonto",
+      "year": "2026",
+      "source": "key art from my own game"
     }
   ],
   "cutouts": [

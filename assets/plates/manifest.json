@@ -798,5 +798,80 @@
    1070,
    820
   ]
+ },
+ {
+  "id": "noon-wavewhy",
+  "phase": "noon",
+  "title": "WaveWhy, finding a planted bug",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "screenshot of my own project",
+  "plate": 33,
+  "focus": [
+   49.7,
+   47.3
+  ],
+  "size": [
+   960,
+   656
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   753
+  ]
+ },
+ {
+  "id": "noon-driftlight",
+  "phase": "noon",
+  "title": "Driftlight, gameplay",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "screenshot of my own project",
+  "plate": 34,
+  "focus": [
+   50.6,
+   46.4
+  ],
+  "size": [
+   960,
+   540
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   632
+  ]
+ },
+ {
+  "id": "noon-saamingbahay",
+  "phase": "noon",
+  "title": "Sa Aming Bahay, key art",
+  "by": "James Rod Bonto",
+  "year": "2026",
+  "source": "key art from my own game",
+  "plate": 35,
+  "focus": [
+   50.5,
+   46.9
+  ],
+  "size": [
+   960,
+   540
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   632
+  ]
  }
 ]
