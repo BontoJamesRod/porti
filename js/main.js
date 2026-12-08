@@ -64,11 +64,13 @@
       cuts: [{ id: 'cut-leaf', x: 98, y: 18, w: 20, r: -20, d: 1.8 }, { id: 'cut-algae', x: 6, y: 34, w: 14, r: 12, d: 1.4 }],
     },
     work: {
-      base: [['noon-lilies', 'close'], ['noon-pond', 'page'], ['noon-wheat', 'close', [0.2, 0]]],
+      // snapshots of the projects themselves, not paintings
+      base: [['noon-mayon', 'page'], ['noon-wavewhy', 'close'], ['noon-firstpr', 'close'], ['noon-accelerate-work', 'close'],
+             ['noon-driftlight', 'close'], ['noon-saamingbahay', 'close']],
       prints: [
-        { id: 'noon-pond', x: 72, y: 22, w: 17, r: -4, d: 0.9 },
-        { id: 'noon-beach', x: 86, y: 50, w: 18, r: 5, d: 1.3 },
-        { id: 'noon-wheat', x: 60, y: 52, w: 15, r: 2, d: 0.7 },
+        { id: 'noon-wavewhy', x: 72, y: 22, w: 18, r: -4, d: 0.9 },
+        { id: 'noon-driftlight', x: 86, y: 50, w: 18, r: 5, d: 1.3 },
+        { id: 'noon-firstpr', x: 60, y: 52, w: 16, r: 2, d: 0.7 },
       ],
       cuts: [{ id: 'cut-fern', x: 4, y: 20, w: 14, r: 22, d: 1.5 }],
     },
