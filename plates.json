@@ -340,6 +340,69 @@
       "by": "James Rod Bonto",
       "year": "2026",
       "source": "key art from my own game"
+    },
+    {
+      "id": "dawn-qb-identification",
+      "phase": "dawn",
+      "file": "qb-identification.jpg",
+      "title": "Quiz Bowl, identification round",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "my own photo"
+    },
+    {
+      "id": "dawn-qb-sprint",
+      "phase": "dawn",
+      "file": "qb-sprint.jpg",
+      "title": "Quiz Bowl, a question on Scrum",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "my own photo"
+    },
+    {
+      "id": "dawn-qb-highlights-1",
+      "phase": "dawn",
+      "file": "qb-highlights-1.jpg",
+      "title": "Quiz Bowl, teams at work",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-qb-identification",
+      "phase": "dusk",
+      "file": "qb-identification.jpg",
+      "title": "Quiz Bowl, identification round",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "my own photo"
+    },
+    {
+      "id": "dusk-qb-sprint",
+      "phase": "dusk",
+      "file": "qb-sprint.jpg",
+      "title": "Quiz Bowl, a question on Scrum",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "my own photo"
+    },
+    {
+      "id": "dusk-qb-highlights-1",
+      "phase": "dusk",
+      "file": "qb-highlights-1.jpg",
+      "title": "Quiz Bowl, teams at work",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "ICpEP.se – Bicol University"
+    },
+    {
+      "id": "dusk-qb-highlights-2",
+      "phase": "dusk",
+      "file": "qb-highlights-2.jpg",
+      "title": "Quiz Bowl, the audience",
+      "by": "CpE Challenge 2026 Quiz Bowl",
+      "year": "Oct 2026",
+      "source": "ICpEP.se – Bicol University"
     }
   ],
   "cutouts": [

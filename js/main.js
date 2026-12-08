@@ -55,11 +55,12 @@
       cuts: [{ id: 'cut-moon', x: 40, y: 13, w: 6, r: 0, d: 0.4 }],
     },
     about: {
-      base: [['dawn-cliff', 'page'], ['dawn-atkins', 'close'], ['dawn-wave', 'close', [0.2, 0.15]]],
+      // photos from the CpE Challenge 2026 Quiz Bowl, not paintings
+      base: [['dawn-qb-identification', 'page'], ['dawn-qb-sprint', 'close'], ['dawn-qb-highlights-1', 'close']],
       prints: [
-        { id: 'dawn-wave', x: 70, y: 24, w: 18, r: 4, d: 0.8 },
-        { id: 'dawn-algae', x: 86, y: 50, w: 12, r: -6, d: 1.2 },
-        { id: 'dawn-fern', x: 58, y: 54, w: 17, r: -3, d: 1.0 },
+        { id: 'dawn-qb-sprint', x: 70, y: 24, w: 18, r: 4, d: 0.8 },
+        { id: 'dawn-qb-highlights-1', x: 86, y: 50, w: 16, r: -6, d: 1.2 },
+        { id: 'dawn-qb-identification', x: 58, y: 54, w: 16, r: -3, d: 1.0 },
       ],
       cuts: [{ id: 'cut-leaf', x: 98, y: 18, w: 20, r: -20, d: 1.8 }, { id: 'cut-algae', x: 6, y: 34, w: 14, r: 12, d: 1.4 }],
     },
@@ -76,11 +77,13 @@
     },
     experience: {
       // the Intelligent Vision prints link out to the event portfolio instead of opening into the scene
-      base: [['dusk-wheat', 'page'], ['dusk-iv-pubmat-am', 'close'], ['dusk-iv-session1', 'close'], ['dusk-iv-session2', 'close'], ['dusk-iv-turnout', 'close']],
+      // the Quiz Bowl photos open into the scene
+      base: [['dusk-qb-highlights-2', 'page'], ['dusk-iv-pubmat-am', 'close'], ['dusk-qb-sprint', 'close'], ['dusk-iv-session1', 'close'],
+             ['dusk-qb-highlights-1', 'close'], ['dusk-iv-session2', 'close'], ['dusk-qb-identification', 'close'], ['dusk-iv-turnout', 'close']],
       prints: [
         { id: 'dusk-iv-ortiz', x: 70, y: 24, w: 19, r: 3, d: 1.0, href: IV_PORTFOLIO },
-        { id: 'dusk-iv-rodriguez', x: 86, y: 52, w: 15, r: -5, d: 1.3, href: IV_PORTFOLIO },
-        { id: 'dusk-iv-pubmat-pm', x: 58, y: 54, w: 15, r: -2, d: 0.7, href: IV_PORTFOLIO },
+        { id: 'dusk-qb-highlights-2', x: 86, y: 52, w: 17, r: -5, d: 1.3 },
+        { id: 'dusk-qb-sprint', x: 58, y: 54, w: 15, r: -2, d: 0.7 },
       ],
       cuts: [{ id: 'cut-moon', x: 22, y: 20, w: 7, r: 0, d: 0.5, rise: true }],
     },

@@ -873,5 +873,180 @@
    1070,
    632
   ]
+ },
+ {
+  "id": "dawn-qb-identification",
+  "phase": "dawn",
+  "title": "Quiz Bowl, identification round",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "my own photo",
+  "plate": 36,
+  "focus": [
+   51.2,
+   45.6
+  ],
+  "size": [
+   960,
+   720
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   820
+  ]
+ },
+ {
+  "id": "dawn-qb-sprint",
+  "phase": "dawn",
+  "title": "Quiz Bowl, a question on Scrum",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "my own photo",
+  "plate": 37,
+  "focus": [
+   50.4,
+   45.4
+  ],
+  "size": [
+   960,
+   720
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   820
+  ]
+ },
+ {
+  "id": "dawn-qb-highlights-1",
+  "phase": "dawn",
+  "title": "Quiz Bowl, teams at work",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 38,
+  "focus": [
+   50.6,
+   45.9
+  ],
+  "size": [
+   960,
+   422
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   510
+  ]
+ },
+ {
+  "id": "dusk-qb-identification",
+  "phase": "dusk",
+  "title": "Quiz Bowl, identification round",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "my own photo",
+  "plate": 39,
+  "focus": [
+   50.7,
+   46.2
+  ],
+  "size": [
+   960,
+   720
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   820
+  ]
+ },
+ {
+  "id": "dusk-qb-sprint",
+  "phase": "dusk",
+  "title": "Quiz Bowl, a question on Scrum",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "my own photo",
+  "plate": 40,
+  "focus": [
+   49.6,
+   45.9
+  ],
+  "size": [
+   960,
+   720
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   820
+  ]
+ },
+ {
+  "id": "dusk-qb-highlights-1",
+  "phase": "dusk",
+  "title": "Quiz Bowl, teams at work",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 41,
+  "focus": [
+   50.2,
+   45.8
+  ],
+  "size": [
+   960,
+   422
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   510
+  ]
+ },
+ {
+  "id": "dusk-qb-highlights-2",
+  "phase": "dusk",
+  "title": "Quiz Bowl, the audience",
+  "by": "CpE Challenge 2026 Quiz Bowl",
+  "year": "Oct 2026",
+  "source": "ICpEP.se – Bicol University",
+  "plate": 42,
+  "focus": [
+   49.8,
+   46.1
+  ],
+  "size": [
+   960,
+   422
+  ],
+  "canvas": [
+   2400,
+   1500
+  ],
+  "print": [
+   1070,
+   510
+  ]
  }
 ]
