@@ -313,6 +313,16 @@
       "by": "Laundry Service team",
       "year": "2026",
       "source": "team photo, TESDA Programming (Java) NC III"
+    },
+    {
+      "id": "work-nominee",
+      "phase": "dawn",
+      "file": "work-nominee.webp",
+      "title": "Global Nominee, NASA Space Apps 2026",
+      "by": "Team Angkol Claude",
+      "year": "2026",
+      "source": "award graphic by NASA Space Apps – Legazpi City",
+      "printOnly": true
     }
   ],
   "cutouts": [

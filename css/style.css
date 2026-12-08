@@ -354,6 +354,32 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; font-weight: 400; }
   opacity: 0; visibility: hidden;
 }
 
+/* crash zoom into a piece of work: the copy that rushes the camera, and the room it fades into */
+.fly {
+  position: fixed; z-index: 70; pointer-events: none;
+  object-fit: cover; border-radius: 2px;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6);
+  will-change: transform;
+}
+.fly-veil { position: fixed; inset: 0; z-index: 71; pointer-events: none; background: #2e343c; opacity: 0; } /* the case studies' own colour */
+
+/* whip pan: motion streaks that sweep across as the page jumps */
+.whip {
+  position: fixed; inset: -15vh -45vw; z-index: 27; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, rgb(255 248 236 / .1) 5px 6px),
+    linear-gradient(90deg, transparent 22%, rgb(255 248 236 / .26) 44%, rgb(255 248 236 / .42) 50%, rgb(255 248 236 / .26) 56%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: 0; visibility: hidden;
+}
+.whip[data-dir="y"] {
+  inset: -45vh -15vw;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgb(255 248 236 / .1) 5px 6px),
+    linear-gradient(0deg, transparent 22%, rgb(255 248 236 / .26) 44%, rgb(255 248 236 / .42) 50%, rgb(255 248 236 / .26) 56%, transparent 78%);
+}
+.calm .whip, .calm .fly { display: none; }
+
 /* a small label that rides beside the cursor over prints */
 .hint {
   position: fixed; left: 0; top: 0; z-index: 35; pointer-events: none;

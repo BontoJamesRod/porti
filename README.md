@@ -9,9 +9,11 @@ Each section is a stack of pictures on pictures. A photographed plate sits at th
 - **Scroll** to move the hour. Each cut flashes like a camera, and each new hour sweeps a light leak across the page.
 - **Hover a print** and it tilts toward you and catches the light, while its neighbours make room.
 - **Drag a print** and it swings with your hand, shoves the others aside, and can be thrown. It always stays on the table.
-- **Click a print** (or focus it and press Enter) and it opens into the scene. The scene you left drops back onto the table as the print.
+- **The first page shows the work:** the NASA Space Apps Global Nominee card, the Mayon Radar Watch poster and the FirstPR app. Click one and it crash-zooms at the camera, then opens its case study.
+- **Click a print** further down (or focus it and press Enter) and it opens into the scene. The scene you left drops back onto the table as the print.
 - **Sound** is off until you turn it on in the top bar, or press `m`. Every sound is synthesised in the browser, so there are no audio files: paper rustles, a shutter on each cut, a whoosh and chime when a print opens, a clock bell when the hour turns, and a quiet bed for each time of day (birds at dawn, breeze in the afternoon, wind at dusk, crickets at night). The choice is remembered for the next visit.
 - **Motion** has two modes, switched in the top bar and remembered: full, and calm (pictures cross-fade, prints fade in, nothing flies, flashes or drifts).
+- **Camera moves**, borrowed from the named presets in AI video tools like Higgsfield: a crash zoom into the work, a crash zoom out as each section locks in, a dolly zoom (the old scene pushes in while the new picture pulls back) when a print opens, prints dealt in on a 3D arc, a whip pan when you jump between sections, a vertical crane back to dawn, and a faint handheld drift on the plates. None of them run in calm mode; slow computers skip the drift and the arc.
 
 ## Run it
 
@@ -33,6 +35,29 @@ Runs 26 browser checks in about a minute: every page loads cleanly and passes an
 
 The first screen downloads about 1.7 MB (it was 4.5 MB). Only the hero's pictures load up front. Each later section starts loading its small plates a screen or two before you reach it, after the intro has finished, and swaps in the full-size plates only while it is on screen. On a slow connection, scrolling straight through never lands on an empty frame.
 
+## Publishing: private source, public site
+
+The source (this repo: raw photos, tools, tests, notes and the whole history) is meant to be **private**. The website is published to a separate **public** repo that holds only the built site, as a single commit with no history.
+
+```bash
+npm run build                 # dist/: only the files the site uses, developer notes stripped
+npm run test:dist             # the full browser checks against dist/, exactly as it will be published
+npm run deploy -- https://github.com/BontoJamesRod/porti.git
+```
+
+`deploy` builds, then force-pushes `dist/` to the public repo as one fresh commit, so old versions never stay public. It refuses to publish over this source repo. The build stops if a private detail (the personal phone number) ever reaches a published page again.
+
+## Privacy
+
+Everything a website serves can be downloaded by anyone, so nothing private belongs in it:
+
+- No personal phone number on the site or in the public résumé (its text was removed from the PDF, not covered). Email is the way in.
+- Other people's signatures and the certificate registration number are pixelated on the certificates.
+- Participants' names and chat in the event screenshots are pixelated.
+- Raw photos, tools, tests and notes are never published (`npm run build` leaves them out).
+
+Earlier versions of files stay in a repo's history, so the source repo should be private.
+
 ## Structure
 
 | Path | What it is |
@@ -46,6 +71,8 @@ The first screen downloads about 1.7 MB (it was 4.5 MB). Only the hero's picture
 | `tools/rephoto.py` | Turns source images into plates, prints and cut-outs |
 | `tools/vendor.mjs` | Copies libraries and fonts from `node_modules` into `vendor/` |
 | `tools/serve.mjs` | The local server behind `npm run dev` and the tests |
+| `tools/build.mjs` | Builds `dist/`, the website and nothing else |
+| `tools/deploy.mjs` | Publishes `dist/` to the public site repo |
 | `tests/smoke.mjs` | The browser checks behind `npm test` |
 | `assets/og.jpg` | The preview image shown when the link is shared |
 | `source/` | Original images |

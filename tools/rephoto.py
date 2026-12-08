@@ -266,10 +266,22 @@ def main():
         if only and p['id'] not in only:
             continue
         rng = np.random.default_rng(1000 + i)
-        manifest[p['id']] = build(p, i, rng)
+        if p.get('printOnly'):
+            # only ever shown as a loose print (proof of work on the first page): no book page to render
+            manifest[p['id']] = {k: p[k] for k in ('id', 'phase', 'title', 'by', 'year', 'source')} | {'plate': i}
+        else:
+            manifest[p['id']] = build(p, i, rng)
         manifest[p['id']]['print'] = build_print(p, rng)
         print('built', p['id'])
-    cutouts = [build_cutout(c, np.random.default_rng(7)) for c in cuts]
+    # cut-outs are rebuilt only on a full run or when one is named, so files don't churn for nothing
+    cut_ids = {c['id'] for c in cuts}
+    if not only or only & cut_ids:
+        cutouts = [build_cutout(c, np.random.default_rng(7)) for c in cuts if not only or c['id'] in only or not (OUT / f"{c['id']}.webp").exists()]
+        built = {c['id'] for c in cutouts}
+    else:
+        cutouts, built = [], set()
+    cutouts += [{'id': c['id'], 'size': list(Image.open(OUT / f"{c['id']}.webp").size)} for c in cuts if c['id'] not in built]
+    cutouts.sort(key=lambda c: [x['id'] for x in cuts].index(c['id']))
     order = [p['id'] for p in cfg if p['id'] in manifest]
     manifest_path.write_text(json.dumps([manifest[k] for k in order], indent=1, ensure_ascii=False))
     js = ROOT / 'js' / 'plates.js'

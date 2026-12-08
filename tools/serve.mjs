@@ -1,5 +1,6 @@
 // A tiny static server for local work, with no dependencies and no Python:  npm run dev
 // Serves this folder at http://localhost:5173 (or the port given: npm run dev -- 8080).
+// `node tools/serve.mjs 5173 dist` serves the built site instead, exactly as it will be published.
 import { createServer } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
 import { extname, join, normalize, dirname } from 'node:path';
@@ -14,11 +15,11 @@ const types = {
   '.mp4': 'video/mp4', '.ico': 'image/x-icon',
 };
 
-export function serve(p = port) {
+export function serve(p = port, dir = root) {
   const server = createServer((req, res) => {
     let path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
-    let file = join(root, path);
-    if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
+    let file = join(dir, path);
+    if (!file.startsWith(dir)) { res.writeHead(403).end(); return; }
     try { if (statSync(file).isDirectory()) file = join(file, 'index.html'); } catch { /* falls through to 404 */ }
     let size;
     try { size = statSync(file).size; } catch { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
@@ -37,5 +38,6 @@ export function serve(p = port) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === normalize(process.argv[1])) {
-  serve().then(() => console.log(`A Day in the Painting: http://localhost:${port}`));
+  const dir = process.argv[3] ? join(root, process.argv[3]) : root;
+  serve(port, dir).then(() => console.log(`A Day in the Painting: http://localhost:${port}${dir === root ? '' : ' (' + process.argv[3] + ')'}`));
 }

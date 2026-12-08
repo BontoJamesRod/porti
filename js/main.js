@@ -47,10 +47,11 @@
     hero: {
       base: [['dawn-wave', 'page'], ['noon-lilies', 'close', [0.15, 0.2]], ['dusk-moon', 'close'], ['night-moon', 'close', [-0.2, 0]],
              ['dawn-atkins', 'close', [0, -0.1]], ['dusk-wheat', 'close', [0.2, 0.1]], ['noon-pond', 'close', [0, 0.15]], ['dawn-wave', 'close']],
+      // the first page shows the work itself; each print opens its case study
       prints: [
-        { id: 'noon-lilies', x: 66, y: 22, w: 19, r: -5, d: 0.7 },
-        { id: 'dusk-wheat', x: 84, y: 44, w: 17, r: 4, d: 1.0 },
-        { id: 'dawn-atkins', x: 14, y: 26, w: 11, r: 3, d: 0.9 },
+        { id: 'noon-mayon', x: 66, y: 25, w: 14, r: -4, d: 0.8, href: 'projects/mayon-radar-watch/', label: 'Read the Mayon Radar Watch case study', hint: 'View project' },
+        { id: 'noon-firstpr', x: 84, y: 48, w: 19, r: 4, d: 1.1, href: 'projects/firstpr/', label: 'Read the FirstPR case study', hint: 'View project' },
+        { id: 'work-nominee', x: 14, y: 27, w: 11, r: 3, d: 0.9, href: 'projects/mayon-radar-watch/#s1', label: 'See the NASA Space Apps results', hint: 'See the awards' },
       ],
       cuts: [{ id: 'cut-moon', x: 40, y: 13, w: 6, r: 0, d: 0.4 }],
     },
@@ -76,9 +77,9 @@
       // the Intelligent Vision prints link out to the event portfolio instead of opening into the scene
       base: [['dusk-wheat', 'page'], ['dusk-iv-pubmat-am', 'close'], ['dusk-iv-session1', 'close'], ['dusk-iv-session2', 'close'], ['dusk-iv-turnout', 'close']],
       prints: [
-        { id: 'dusk-iv-ortiz', x: 70, y: 24, w: 19, r: 3, d: 1.0, href: IV_PORTFOLIO },
-        { id: 'dusk-iv-rodriguez', x: 86, y: 52, w: 15, r: -5, d: 1.3, href: IV_PORTFOLIO },
-        { id: 'dusk-iv-pubmat-pm', x: 58, y: 54, w: 15, r: -2, d: 0.7, href: IV_PORTFOLIO },
+        { id: 'dusk-iv-ortiz', x: 70, y: 24, w: 19, r: 3, d: 1.0, href: IV_PORTFOLIO, newTab: true, label: 'Open the Intelligent Vision event portfolio in a new tab', hint: 'Event portfolio ↗' },
+        { id: 'dusk-iv-rodriguez', x: 86, y: 52, w: 15, r: -5, d: 1.3, href: IV_PORTFOLIO, newTab: true, label: 'Open the Intelligent Vision event portfolio in a new tab', hint: 'Event portfolio ↗' },
+        { id: 'dusk-iv-pubmat-pm', x: 58, y: 54, w: 15, r: -2, d: 0.7, href: IV_PORTFOLIO, newTab: true, label: 'Open the Intelligent Vision event portfolio in a new tab', hint: 'Event portfolio ↗' },
       ],
       cuts: [{ id: 'cut-moon', x: 22, y: 20, w: 7, r: 0, d: 0.5, rise: true }],
     },
@@ -142,13 +143,14 @@
       if (target === null) return;
       e.preventDefault();
       S.page();
+      whip('x');
       scrollToY(target);
     });
     a.addEventListener('pointerenter', () => S.tick());
   });
   // placeholder links ("#") must not throw the visitor back to the top
   document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
-  document.querySelector('[data-again]')?.addEventListener('click', () => { S.page(); scrollToY(0, 3.6); });
+  document.querySelector('[data-again]')?.addEventListener('click', () => { S.page(); whip('y'); scrollToY(0, 3.6); });
 
   /* ── pointer (mouse and pen only; touch scrolls) ───────── */
   addEventListener('pointermove', (e) => {
@@ -162,7 +164,7 @@
 
   /* ── the camera over the back plate ────────────────────── */
   const MAX_SCALE = 1.5; // past this the print gets mushy
-  function frame(p, kind, nudge, t, ox = 0, oy = 0, kick = 0) {
+  function frame(p, kind, nudge, t, ox = 0, oy = 0, kick = 0, zoom = 1) {
     const [W, H] = p.canvas, [pw, ph] = p.size;
     const cover = Math.max(vw / W, vh / H) * 1.03; // a little spare so the plate can lean
     let s = cover, fx = (p.focus[0] / 100) * W, fy = (p.focus[1] / 100) * H;
@@ -170,7 +172,7 @@
       s = Math.min(MAX_SCALE, Math.max(cover, Math.max(vw / pw, vh / ph) * 0.98));
       if (nudge) { fx += nudge[0] * pw; fy += nudge[1] * ph; }
     }
-    s *= 1 + 0.06 * t + 0.014 * kick;
+    s *= (1 + 0.06 * t + 0.014 * kick) * zoom;
     fy -= 0.03 * ph * t;
     let x = vw / 2 - fx * s + ox, y = vh * 0.46 - fy * s + oy;
     x = Math.min(0, Math.max(vw - W * s, x));
@@ -213,7 +215,7 @@
     const isHero = name === 'hero';
     const scene = {
       el, name, cfg, stage, layersEl, isHero,
-      progress: 0, active: isHero, baseIndex: -1, baseT: 0, kick: 0,
+      progress: 0, active: isHero, baseIndex: -1, baseT: 0, kick: 0, crash: 0, push: 0, pull: 0,
       override: null, opening: false, pendingClose: false, lastBase: '',
       count: el.querySelector('.reel__count'), cap: el.querySelector('.reel__cap'),
       time: el.querySelector('.reel__time'),
@@ -253,7 +255,7 @@
         img.width = p.print[0]; img.height = p.print[1];
         node.type = 'button';
         node.tabIndex = -1; // focusable only once it is on the table
-        node.setAttribute('aria-label', spec.href ? `${p.title.replace(/\.$/, '')}. Open the Intelligent Vision event portfolio in a new tab` : `Open ${p.title}, ${p.by}, ${p.year}`);
+        node.setAttribute('aria-label', spec.href ? `${p.title.replace(/\.$/, '')}. ${spec.label}` : `Open ${p.title}, ${p.by}, ${p.year}`);
       } else {
         const c = CUTOUTS[spec.id];
         img.srcset = `assets/plates/${spec.id}-sm.webp 450w, assets/plates/${spec.id}.webp ${Math.max(...c.size)}w`;
@@ -298,6 +300,7 @@
     if (!isHero) {
       ScrollTrigger.create({
         trigger: el, start: 'top top', end: 'bottom bottom',
+        onEnter: () => { if (!reduceMotion) scene.crash = 1; },
         onUpdate: ({ progress }) => {
           scene.progress = progress;
           const n = cfg.base.length;
@@ -428,7 +431,8 @@
     if (L.dragging) { s = 1.08; r = spec.r * 0.2 + L.swing; }
     s += L.lift * 0.1;
     r *= 1 - L.lift;
-    return { x, y, r, s, o: L.ghost ? 0 : clamp(enter * 1.6), skew: reduceMotion || cut ? 0 : flutter * 4 * spec.d };
+    const arc = reduceMotion || lite || cut ? 0 : (1 - enter) * 70 * sign;
+    return { x, y, r, s, arc, o: L.ghost ? 0 : clamp(enter * 1.6), skew: reduceMotion || cut ? 0 : flutter * 4 * spec.d };
   }
 
   function renderLayer(L, dt) {
@@ -437,7 +441,7 @@
     c.x += (t.x - c.x) * k; c.y += (t.y - c.y) * k; c.r += (t.r - c.r) * k;
     c.s += (t.s - c.s) * damp(0.2, dt);
     c.tx += (L.tiltT.x - c.tx) * damp(0.12, dt);
-    c.ty += (L.tiltT.y - c.ty) * damp(0.12, dt);
+    c.ty += (L.tiltT.y + t.arc - c.ty) * damp(0.12, dt);
     c.skew += (t.skew - c.skew) * damp(0.1, dt);
     L.swing *= 1 - damp(0.06, dt);
     // a flat transform is much cheaper to composite: only pay for 3D while a print is actually tilted
@@ -458,12 +462,18 @@
 
   function renderScene(scene, dt) {
     scene.kick *= 1 - damp(0.16, dt);
+    scene.crash *= 1 - damp(0.085, dt); // fast at first, then settles: the shape of a crash zoom
     const lean = reduceMotion ? 0 : 1;
-    const ox = -pointer.sx * 12 * lean, oy = -pointer.sy * 9 * lean + scene.kick * 10;
+    // handheld: the plate was photographed by hand, so it breathes a couple of pixels, never more
+    const hand = reduceMotion || lite ? 0 : 1;
+    const hx = hand * (Math.sin(time * 0.31) * 2.2 + Math.sin(time * 0.73 + 1.3) * 1.1);
+    const hy = hand * (Math.cos(time * 0.27) * 1.8 + Math.sin(time * 0.61 + 0.4) * 0.9);
+    const ox = -pointer.sx * 12 * lean + hx, oy = -pointer.sy * 9 * lean + scene.kick * 10 + hy;
+    const zoom = 1 + 0.16 * scene.crash + 0.14 * scene.push; // crash zoom out on arrival, dolly push while a print opens
     const [id, kind, nudge] = scene.cfg.base[scene.baseIndex];
-    const tr = frame(PLATES[id], kind, nudge, reduceMotion ? 0 : scene.baseT, ox, oy, scene.kick);
+    const tr = frame(PLATES[id], kind, nudge, reduceMotion ? 0 : scene.baseT, ox, oy, scene.kick, zoom);
     if (tr !== scene.lastBase) { scene.nodes[scene.baseIndex].style.transform = tr; scene.lastBase = tr; }
-    if (scene.override) scene.override.node.style.transform = frame(PLATES[scene.override.id], 'close', null, 0, ox, oy);
+    if (scene.override) scene.override.node.style.transform = frame(PLATES[scene.override.id], 'close', null, 0, ox, oy, 0, 1 + 0.12 * scene.pull);
     for (const L of scene.layers) if (!L.hidden) renderLayer(L, dt);
   }
 
@@ -507,6 +517,7 @@
   }
 
   let lastDragOpen = 0;
+  const hintFor = (L) => (L.spec.href && L.id === L.spec.id ? L.spec.hint || 'View project' : 'Open or drag');
   function wirePrint(L) {
     const n = L.node;
     n.addEventListener('pointerenter', (e) => {
@@ -515,7 +526,7 @@
       n.style.zIndex = ++zTop;
       shove(L, 0.35, 'hoverPush');
       S.rustle(0.55);
-      setHint('Open or drag');
+      setHint(hintFor(L));
     });
     n.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' || reduceMotion || lite) return;
@@ -556,7 +567,7 @@
         onThrowUpdate() { follow(this); },
         onDragEnd() {
           L.dragging = false; n.classList.remove('is-dragging'); S.slideStop();
-          if (L.hover) setHint('Open or drag'); else hideHint();
+          if (L.hover) setHint(hintFor(L)); else hideHint();
           if (!this.isThrowing) S.tap(0.7);
         },
         onThrowComplete() { S.tap(0.5); },
@@ -575,7 +586,11 @@
     const scene = L.scene;
     if (scene.opening || !L.interactive) return;
     // Intelligent Vision prints link out to the event portfolio instead of opening into the scene
-    if (L.spec.href && L.id === L.spec.id) { window.open(L.spec.href, '_blank', 'noopener'); return; }
+    if (L.spec.href && L.id === L.spec.id) {
+      if (L.spec.newTab) window.open(L.spec.href, '_blank', 'noopener');
+      else flyInto(L);
+      return;
+    }
     scene.opening = true;
     hideHint();
     const fromId = scene.override ? scene.override.id : scene.cfg.base[scene.baseIndex][0];
@@ -601,9 +616,14 @@
         gsap.delayedCall(0.5, () => S.chime(2));
         const inset = (t, rr, b, l, rad) => `inset(${t}px ${rr}px ${b}px ${l}px round ${rad}px)`;
         gsap.fromTo(scene.dim, { opacity: 0 }, { opacity: 0.6, duration: 0.55, ease: 'power2.in' });
+        if (!reduceMotion) {
+          gsap.fromTo(scene, { push: 0 }, { push: 1, duration: 1.0, ease: 'power2.inOut', overwrite: 'auto' });
+          gsap.fromTo(scene, { pull: 1 }, { pull: 0, duration: 1.0, ease: 'power2.out', overwrite: 'auto' });
+        }
         const landed = () => {
           if (old) old.node.remove();
           div.style.clipPath = '';
+          scene.push = 0; scene.pull = 0;
           gsap.set(scene.dim, { opacity: 0 });
           // the print now holds the scene you just left, and falls back onto the table
           const fp = PLATES[fromId];
@@ -627,6 +647,51 @@
             { clipPath: inset(0, 0, 0, 0, 0), duration: 1.0, ease: 'power3.inOut', onComplete: landed });
         }
       });
+  }
+
+  // Crash zoom into the work: a copy of the print rushes at the camera until it fills the screen,
+  // then its case study opens. Coming back with the Back button finds the page as it was.
+  function flyInto(L) {
+    const href = L.spec.href;
+    if (reduceMotion) { location.href = href; return; }
+    const scene = L.scene;
+    scene.opening = true;
+    hideHint();
+    S.whoosh();
+    const r = L.node.getBoundingClientRect();
+    const fly = document.createElement('img');
+    fly.className = 'fly';
+    fly.src = L.img.currentSrc || L.img.src;
+    fly.alt = '';
+    Object.assign(fly.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    const veil = document.createElement('div');
+    veil.className = 'fly-veil';
+    document.body.append(fly, veil);
+    L.ghost = true;
+    const s = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.1;
+    gsap.timeline({ onComplete: () => { location.href = href; } })
+      .to(fly, { x: innerWidth / 2 - (r.left + r.width / 2), y: innerHeight / 2 - (r.top + r.height / 2), scale: s, duration: 0.75, ease: 'power4.in' })
+      .to(veil, { opacity: 1, duration: 0.25, ease: 'power1.in' }, '-=0.22');
+  }
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return; // back from a case study: put the table back as it was
+    document.querySelectorAll('.fly, .fly-veil').forEach((n) => n.remove());
+    scenes.forEach((sc) => { sc.opening = false; sc.layers.forEach((L) => { L.ghost = false; L.lift = 0; }); });
+  });
+
+  // Whip pan: a fast streak across the screen as the page jumps (vertical for the crane back to dawn)
+  const whipEl = document.createElement('div');
+  whipEl.className = 'whip';
+  whipEl.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(whipEl);
+  function whip(dir = 'x') {
+    if (reduceMotion) return;
+    whipEl.dataset.dir = dir;
+    const across = dir === 'x' ? ['xPercent', 'yPercent'] : ['yPercent', 'xPercent'];
+    gsap.timeline()
+      .fromTo(whipEl, { [across[0]]: dir === 'x' ? -55 : 55, [across[1]]: 0 }, { [across[0]]: dir === 'x' ? 55 : -55, duration: 0.6, ease: 'power3.inOut' }, 0)
+      .fromTo(whipEl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18, ease: 'power1.out' }, 0)
+      .to(whipEl, { autoAlpha: 0, duration: 0.32, ease: 'power1.in' }, 0.28);
   }
 
   function closeMemory(scene) {

@@ -7,7 +7,10 @@
     "dev": "node tools/serve.mjs",
     "plates": "python3 tools/rephoto.py",
     "vendor": "node tools/vendor.mjs",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs",
+    "build": "node tools/build.mjs",
+    "deploy": "node tools/deploy.mjs",
+    "test:dist": "node tools/build.mjs && node tests/smoke.mjs dist"
   },
   "dependencies": {
     "gsap": "^3.13.0",

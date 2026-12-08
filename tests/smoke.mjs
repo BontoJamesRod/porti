@@ -1,17 +1,24 @@
-// Browser checks for the things that have broken before. Run:  npm test
+// Browser checks for the things that have broken before.
+//   npm test          checks the source folder
+//   npm run test:dist builds dist/ and checks it exactly as it will be published
 // First time on a new computer: npm install, then npx playwright install chromium
 // Each check names the bug it guards against, so a failure says what came back.
 import { chromium } from 'playwright';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { serve } from '../tools/serve.mjs';
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const SITE = process.argv[2] || '';                       // '' = the source folder, 'dist' = the built site
+const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', SITE);
 const PORT = 5199;
 const URL = `http://localhost:${PORT}/`;
 const PAGES = ['', 'recruiters/', 'projects/mayon-radar-watch/', 'projects/firstpr/', 'projects/accelerate-tms/', 'projects/tesda-nc3/'];
 const FIRST_SCREEN_BUDGET_MB = 2; // was 4.5 MB when every section's pictures loaded on arrival
+const PHONE = /0927[\s-]?085[\s-]?5245|639270855245/;
 
 const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && detail ? `\n      ${detail}` : ''}`); };
@@ -24,11 +31,16 @@ const axe = async (page) => {
   await page.addScriptTag({ content: axeSource });
   return page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id} ×${v.nodes.length}`));
 };
+const scrollToReel = (page, name, f) => page.evaluate(([n, f]) => {
+  const el = document.querySelector(`[data-reel="${n}"]`);
+  window.scrollTo(0, el.offsetTop + (el.offsetHeight - innerHeight) * f);
+}, [name, f]);
 
-const server = await serve(PORT);
+console.log(`Checking ${SITE ? SITE + '/ (as published)' : 'the source folder'}\n`);
+const server = await serve(PORT, DIR);
 const browser = await chromium.launch();
 try {
-  // ── every page loads cleanly and passes the accessibility audit
+  // ── every page loads cleanly, passes the accessibility audit, and keeps private details off it
   for (const path of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const problems = []; watch(page, problems);
@@ -37,6 +49,7 @@ try {
     const violations = await axe(page);
     check(`/${path}: loads without errors or missing files`, !problems.length, problems.join(' | '));
     check(`/${path}: no accessibility violations`, !violations.length, violations.join(', '));
+    check(`/${path}: no personal phone number on the page`, !PHONE.test(await page.content()));
     await page.close();
   }
 
@@ -55,16 +68,27 @@ try {
     hero: [...document.querySelectorAll('[data-reel="hero"] .print')].map((n) => getComputedStyle(n).pointerEvents === 'auto' && n.tabIndex === 0),
     elsewhere: [...document.querySelectorAll('.reel:not(.reel--hero) .print')].filter((n) => n.tabIndex >= 0).length,
   }));
-  check('hero prints are dealt and clickable', prints.hero.length > 0 && prints.hero.every(Boolean), JSON.stringify(prints));
+  check('first-page work prints are dealt and clickable', prints.hero.length > 0 && prints.hero.every(Boolean), JSON.stringify(prints));
   check('prints in other sections stay out of the tab order', prints.elsewhere === 0, `${prints.elsewhere} focusable while invisible`);
-  const caption = () => page.evaluate(() => document.querySelector('[data-reel="hero"] .reel__cap').textContent);
-  const before = await caption();
-  const box = await page.locator('[data-reel="hero"] .print').first().boundingBox();
+  const share = await page.evaluate(() => document.querySelector('meta[property="og:image"]').content);
+  check('share image is an absolute URL to a file that exists', /^https:\/\//.test(share) && existsSync(join(DIR, share.split('/porti/')[1] || '')), share);
+
+  // a print in a section opens into the scene
+  await scrollToReel(page, 'about', 0.6); await page.waitForTimeout(1800);
+  const cap = () => page.evaluate(() => document.querySelector('[data-reel="about"] .reel__cap').textContent);
+  const before = await cap();
+  const box = await page.locator('[data-reel="about"] .print').first().boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await page.waitForTimeout(1800);
-  check('clicking a print opens it into the scene', (await caption()) !== before);
-  const share = await page.evaluate(() => document.querySelector('meta[property="og:image"]').content);
-  check('share image is an absolute URL to a file that exists', /^https:\/\//.test(share) && existsSync(new globalThis.URL('../' + share.split('/porti/')[1], import.meta.url)), share);
+  check('clicking a print in a section opens it into the scene', (await cap()) !== before);
+
+  // a work print on the first page opens its case study (after its crash zoom)
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(1500);
+  const work = await page.locator('[data-reel="hero"] .print').first().boundingBox();
+  await Promise.all([page.waitForURL(/\/projects\//, { timeout: 5000 }).catch(() => {}), page.mouse.click(work.x + work.width / 2, work.y + work.height / 2)]);
+  check('clicking a work print on the first page opens its case study', /\/projects\/[a-z-]+\//.test(page.url()), page.url());
+  await page.goBack(); await page.waitForTimeout(1500);
+  check('coming back from a case study leaves no zoomed copy over the page', await page.evaluate(() => !document.querySelector('.fly, .fly-veil')));
   await page.close();
 
   // ── a PC set to reduce motion (Windows "Animation effects" off)
@@ -96,11 +120,26 @@ try {
   check('phone: no sideways scrolling', m.sideways === 0, `${m.sideways}px too wide`);
   check('phone: hero is a short scroll (was once 5.5 screens)', m.hero < 1.6, m.hero.toFixed(2));
   check('phone: menu sits at the bottom (a leftover transform once trapped it at the top)', m.navAtBottom);
-  const pBefore = await phone.evaluate(() => document.querySelector('[data-reel="hero"] .reel__cap').textContent);
-  await phone.tap('[data-reel="hero"] .print >> nth=0'); await phone.waitForTimeout(1800);
-  const p = await phone.evaluate(() => ({ cap: document.querySelector('[data-reel="hero"] .reel__cap').textContent, shifted: [...document.querySelectorAll('.reel__stage')].some((s) => s.scrollLeft || s.scrollTop) }));
+  await scrollToReel(phone, 'about', 0.6); await phone.waitForTimeout(1800);
+  const pBefore = await phone.evaluate(() => document.querySelector('[data-reel="about"] .reel__cap').textContent);
+  await phone.tap('[data-reel="about"] .print >> nth=0'); await phone.waitForTimeout(1800);
+  const p = await phone.evaluate(() => ({ cap: document.querySelector('[data-reel="about"] .reel__cap').textContent, shifted: [...document.querySelectorAll('.reel__stage')].some((s) => s.scrollLeft || s.scrollTop) }));
   check('phone: tapping a print opens it', p.cap !== pBefore);
   check('phone: tapping a print does not shove the scene sideways', !p.shifted);
+  await phone.close();
+
+  // ── the published copy holds the website and nothing else
+  if (SITE) {
+    const probe = await browser.newPage();
+    await probe.goto(URL);
+    const exposed = await probe.evaluate(async (paths) => {
+      const found = [];
+      for (const p of paths) if ((await fetch(p, { method: 'HEAD' })).ok) found.push(p);
+      return found;
+    }, ['source/dusk-iv-turnout.jpg', 'tests/smoke.mjs', 'tools/rephoto.py', 'README.md', 'package.json', 'plates.json', 'assets/plates/manifest.json']);
+    check('published site serves no source files, tools, tests or notes', !exposed.length, exposed.join(', '));
+    await probe.close();
+  }
 } finally {
   await browser.close();
   server.close();
