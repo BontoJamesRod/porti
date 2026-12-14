@@ -1,0 +1,27 @@
+# Runs Lighthouse on this PR and on main, comments the Core Web Vitals difference,
+# and fails the check if the site gets slower. https://github.com/BontoJamesRod/perf-guard
+name: Perf Guard
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: perf-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  perf-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: BontoJamesRod/perf-guard@v1
+        with:
+          pages: |
+            /
+            /projects/mayon-radar-watch/
+          budgets: |
+            lcp: 2500
+            cls: 0.1
